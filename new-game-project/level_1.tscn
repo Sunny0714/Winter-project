@@ -3,16 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://cqlbbh6h6gxb6" path="res://player.tscn" id="1_3hls8"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_hbghi"]
 [ext_resource type="PackedScene" uid="uid://bdirgmx3bgfu4" path="res://pause_menu.tscn" id="3_hn12h"]
-[ext_resource type="PackedScene" uid="uid://ipq8a8avqfag" path="res://hotbar.tscn" id="4_ihfcg"]
+[ext_resource type="PackedScene" uid="uid://weuddu6a0473" path="res://hotbar.tscn" id="4_ihfcg"]
 [ext_resource type="PackedScene" uid="uid://ctr3e8sbob3nj" path="res://ak_47.tscn" id="5_rka8t"]
 [ext_resource type="PackedScene" uid="uid://b7l35mbkbihx1" path="res://enemy.tscn" id="6_5hph3"]
 [ext_resource type="PackedScene" uid="uid://cpufdvc2y2d6s" path="res://enemy2.tscn" id="7_j7kpp"]
 [ext_resource type="PackedScene" uid="uid://dkladu8vimfwc" path="res://nade.tscn" id="8_bjebc"]
-[ext_resource type="PackedScene" uid="uid://weuddu6a0473" path="res://pistol.tscn" id="9_5rr72"]
+[ext_resource type="PackedScene" uid="uid://do3ow7uwckapq" path="res://pistol.tscn" id="9_5rr72"]
 [ext_resource type="PackedScene" uid="uid://7mlwgkl4a3t5" path="res://MedkitUse.tscn" id="10_gyffv"]
 [ext_resource type="PackedScene" uid="uid://ba125t18f3k5r" path="res://shotgun.tscn" id="11_1pe0h"]
 [ext_resource type="PackedScene" uid="uid://bo7nhhnsrif43" path="res://death_menu.tscn" id="12_27bay"]
 [ext_resource type="PackedScene" uid="uid://i75n6ogtvyv0" path="res://ShieldThrown.tscn" id="13_sof0w"]
+[ext_resource type="PackedScene" uid="uid://c3egs1bt6so5l" path="res://sniper.tscn" id="14_65or1"]
 [ext_resource type="PackedScene" uid="uid://dcriru5fpw5om" path="res://PurpleShieldDrop.tscn" id="14_ubhxj"]
 [ext_resource type="PackedScene" uid="uid://cbm57l3a3ngym" path="res://BlueShieldDrop.tscn" id="15_65or1"]
 
@@ -69,11 +70,13 @@ position = Vector2(10, -11)
 
 [node name="Nade" parent="Items" unique_id=131318077 instance=ExtResource("8_bjebc")]
 
-[node name="Pistol" parent="Items" unique_id=241577193 instance=ExtResource("9_5rr72")]
-
 [node name="med" parent="Items" unique_id=1860780914 instance=ExtResource("10_gyffv")]
 
 [node name="Shotgun" parent="Items" unique_id=963157796 instance=ExtResource("11_1pe0h")]
+
+[node name="Pistol" parent="Items" unique_id=160879868 instance=ExtResource("9_5rr72")]
+
+[node name="Sniper" parent="Items" unique_id=1797918380 instance=ExtResource("14_65or1")]
 
 [node name="PurpleShieldDrop" parent="." unique_id=1959610436 instance=ExtResource("14_ubhxj")]
 

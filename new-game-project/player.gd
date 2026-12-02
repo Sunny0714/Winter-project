@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var camera = $Camera2D
 @onready var sprite = $Sprite2D
 @onready var health_bar = $CanvasLayer/HealthBar
 @onready var damage_bar = $CanvasLayer/DamageBar
@@ -8,6 +9,7 @@ extends CharacterBody2D
 @onready var held_shield = null
 @onready var death_menu = get_tree().root.find_child("DeathMenu", true, false)
 
+@export var potion_held_scene: PackedScene
 @export var blue_potion_held_scene: PackedScene
 @export var purple_potion_held_scene: PackedScene
 @export var potion_use_time: float = 2.0
@@ -173,10 +175,7 @@ func _process(delta):
 			dash()
 
 	if shake_strength > 0:
-		$Camera2D.offset = Vector2(
-			randf_range(-shake_strength, shake_strength),
-			randf_range(-shake_strength, shake_strength)
-		)
+		camera.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
 		shake_strength = lerp(shake_strength, 0.0, 0.15)
 
 		if shake_strength < 0.1:

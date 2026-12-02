@@ -54,6 +54,15 @@ func take_damage(amount: float, shot_id: int = 0):
 		if health <= 0:
 			die()
 		return
+	if shot_id == 2:
+		health = clampf(health - amount, 0.0, max_health)
+		var intensity = clampf((amount / 144.5 - 0.3) / 1.4, 0.0, 1.0)
+		var damage_color = Color.WHITE.lerp(Color(1.0, 0.55, 0.05), intensity * 1.5)
+		var suffix = "!" if amount >= 120.0 else ""
+		show_damage_number(amount, damage_color, suffix)
+		health_bar.value = health
+		if health <= 0:
+			die()
 	if not shotgun_damage_totals.has(shot_id):
 		shotgun_damage_totals[shot_id] = 0.0
 		shotgun_pellet_counts[shot_id] = 0

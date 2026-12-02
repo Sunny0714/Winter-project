@@ -38,6 +38,8 @@ func add_item(item_id: String, amount: int, max_stack: int = 99, data: Dictionar
 		max_stack = 4
 	elif item_id == "purple_potion":
 		max_stack = 2
+	elif item_id == "potion":
+		max_stack = 4
 
 	if item_id in ["ak47", "sniper", "rpg", "shotgun", "pistol"]:
 		var default_reserve = 120

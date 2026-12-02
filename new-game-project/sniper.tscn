@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c3egs1bt6so5l"]
+
+[ext_resource type="Script" uid="uid://cwcnfpscgl4q5" path="res://sniper.gd" id="1_6jcko"]
+[ext_resource type="Texture2D" uid="uid://8av6pq26oqqv" path="res://PNG/Sniper-removebg-preview.png" id="2_6jcko"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
+radius = 55.145264
+
+[node name="Sniper" type="Area2D" unique_id=442674607]
+z_index = -1
+script = ExtResource("1_6jcko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763099926]
+shape = SubResource("CircleShape2D_8rbij")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
+position = Vector2(6.0000014, -2.0000005)
+rotation = -0.58294
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_6jcko")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
+z_index = 100
+offset_left = -76.0
+offset_top = 23.0
+offset_right = 76.0
+offset_bottom = 63.0
+scroll_active = false

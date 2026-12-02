@@ -1,5 +1,6 @@
 extends Control
 
+@export var potion_drop_scene: PackedScene
 @export var blue_potion_drop_scene: PackedScene
 @export var purple_potion_drop_scene: PackedScene
 @export var ak47_drop_scene: PackedScene
@@ -10,7 +11,7 @@ extends Control
 @export var shotgun_drop_scene: PackedScene
 @export var sniper_drop_scene: PackedScene
 @export var rpg_drop_scene: PackedScene
-
+@export var potion_icon: Texture2D
 @export var blue_potion_icon: Texture2D
 @export var purple_potion_icon: Texture2D
 @export var ak47_icon: Texture2D
@@ -107,9 +108,9 @@ func update_hotbar():
 
 			"sniper":
 				icon = sniper_icon
-				image.position = Vector2(0, 0)
-				image.rotation_degrees = 0
-				image.scale = Vector2(1, 1)
+				image.position = Vector2(5, 4)
+				image.rotation_degrees = -38
+				image.scale = Vector2(1.35, 1.35)
 				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 15))
 
 			"shotgun":
@@ -148,6 +149,12 @@ func update_hotbar():
 				ammo_text = str(item["amount"])
 
 			"purple_potion":
+				icon = purple_potion_icon
+				image.position = Vector2(0.2, 0.35)
+				image.rotation_degrees = 0
+				image.scale = Vector2(0.2, 0.35)
+				ammo_text = str(item["amount"])
+			"potion":
 				icon = purple_potion_icon
 				image.position = Vector2(0.2, 0.35)
 				image.rotation_degrees = 0
@@ -195,6 +202,8 @@ func drop_item_from_slot(slot_index: int):
 			drop_scene = blue_potion_drop_scene
 		"purple_potion":
 			drop_scene = purple_potion_drop_scene
+		"potion":
+			drop_scene = purple_potion_drop_scene
 		_:
 			return
 
@@ -228,6 +237,8 @@ func drop_item_from_slot(slot_index: int):
 		"blue_potion":
 			drop.set("item_amount", removed_item["amount"])
 		"purple_potion":
+			drop.set("item_amount", removed_item["amount"])
+		"potion":
 			drop.set("item_amount", removed_item["amount"])
 
 func consume_medkit(slot_index: int) -> bool:

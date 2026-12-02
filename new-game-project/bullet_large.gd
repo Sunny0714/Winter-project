@@ -2,7 +2,10 @@ extends Area2D
 
 @export var speed: float = 2500.0
 @export var damage: float = 85.0
-@export var max_distance: float = 1200.0
+@export var max_distance: float = 1400.0
+
+@export var min_damage_multiplier: float = 0.3
+@export var max_damage_multiplier: float = 1.7
 
 var direction := Vector2.UP
 var distance_travelled := 0.0
@@ -25,7 +28,12 @@ func _physics_process(delta):
 func _on_body_entered(body):
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
-			body.take_damage(damage)
+			var distance_ratio = clampf(distance_travelled / max_distance, 0.0, 1.0)
+			var damage_multiplier = lerpf(min_damage_multiplier, max_damage_multiplier, distance_ratio)
+			var final_damage = damage * damage_multiplier
+			body.take_damage(final_damage, 2)
+
 		if body.has_method("apply_knockback"):
 			body.apply_knockback(direction, 35.0)
+
 		queue_free()

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://1miqbn1dkktd" path="res://grenade.tscn" id="5_1jxqw"]
 [ext_resource type="PackedScene" uid="uid://b367pqs5438rc" path="res://held_shotgun.tscn" id="6_nvl01"]
 [ext_resource type="PackedScene" uid="uid://baexd22q7tiv5" path="res://MedkitHeld.tscn" id="8_n7ghd"]
+[ext_resource type="PackedScene" uid="uid://ccm545so4irf8" path="res://held_sniper.tscn" id="9_u1c27"]
 [ext_resource type="PackedScene" uid="uid://720kiiqttqau" path="res://Shield.tscn" id="10_urp6f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
@@ -50,6 +51,7 @@ grenade_visual_scene = ExtResource("2_b26j0")
 damage_numbers_scene = ExtResource("2_sweqy")
 ak47_held_scene = ExtResource("3_2hs0m")
 pistol_held_scene = ExtResource("4_dw050")
+sniper_held_scene = ExtResource("9_u1c27")
 shotgun_held_scene = ExtResource("6_nvl01")
 melee_scene = ExtResource("4_2hs0m")
 grenade_scene = ExtResource("5_1jxqw")

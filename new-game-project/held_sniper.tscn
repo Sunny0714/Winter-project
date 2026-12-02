@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ccm545so4irf8"]
+
+[ext_resource type="Script" uid="uid://dggbr0gs32fwr" path="res://held_sniper.gd" id="1_fnm86"]
+[ext_resource type="PackedScene" uid="uid://smesevix2g3m" path="res://bullet_large.tscn" id="2_oqb2y"]
+[ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_l2tu0"]
+[ext_resource type="Texture2D" uid="uid://c3lrk2l5rxqg2" path="res://PNG/Sniper-removebg-preview (1).png" id="4_fnm86"]
+
+[node name="HeldSniper" type="Node2D" unique_id=542782426]
+script = ExtResource("1_fnm86")
+bullet_scene = ExtResource("2_oqb2y")
+reload_indicator_scene = ExtResource("3_l2tu0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452672392]
+position = Vector2(1, -81)
+scale = Vector2(0.55, 0.445)
+texture = ExtResource("4_fnm86")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
+position = Vector2(-1, -151)

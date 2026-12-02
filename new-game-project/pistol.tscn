@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://weuddu6a0473"]
+[gd_scene format=3 uid="uid://do3ow7uwckapq"]
 
 [ext_resource type="Script" uid="uid://bbs8bbbh0vuau" path="res://pistol.gd" id="1_bttkv"]
 [ext_resource type="Texture2D" uid="uid://dkpson0cscxxo" path="res://PNG/deagle-removebg-preview.png" id="2_bttkv"]
@@ -14,8 +14,8 @@ script = ExtResource("1_bttkv")
 shape = SubResource("CircleShape2D_8rbij")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
-position = Vector2(-3.9999995, 3.9999995)
-rotation = -0.34906584
+position = Vector2(-3.9999986, 3.999999)
+rotation = -0.4537856
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_bttkv")
 

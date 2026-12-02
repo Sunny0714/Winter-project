@@ -65,7 +65,6 @@ func is_mouse_over_ui() -> bool:
 
 
 func _process(delta):
-	# Reset the shot lock when the mouse is released.
 	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		shot_fired_after_switch = false
 
@@ -73,7 +72,6 @@ func _process(delta):
 		is_firing = false
 		return
 
-	# Detect when the shotgun becomes active.
 	if visible and not was_visible:
 		fire_cooldown = 0.05
 		was_visible = true
@@ -91,8 +89,6 @@ func _process(delta):
 
 	look_at(get_global_mouse_position())
 	rotation += PI / 2
-
-	# Decrease cooldown before checking whether we can shoot.
 	fire_cooldown = maxf(fire_cooldown - delta, 0.0)
 
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
@@ -127,7 +123,6 @@ func shoot():
 
 	ammo -= 1
 
-	# Normal cooldown applies after every shot.
 	fire_cooldown = fire_rate
 
 	next_shot_id += 1
