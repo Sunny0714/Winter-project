@@ -1,14 +1,14 @@
-[gd_scene format=3 uid="uid://ctr3e8sbob3nj"]
+[gd_scene format=3 uid="uid://bnoh02m01i34u"]
 
-[ext_resource type="Script" uid="uid://v51775djvw5u" path="res://ak_47.gd" id="1_evla6"]
-[ext_resource type="Texture2D" uid="uid://bsfexv54mqlw" path="res://PNG/AK47-removebg-preview.png" id="2_evla6"]
+[ext_resource type="Script" uid="uid://v51775djvw5u" path="res://ak_47.gd" id="1_cqh1c"]
+[ext_resource type="Texture2D" uid="uid://bsfexv54mqlw" path="res://PNG/AK47-removebg-preview.png" id="2_1nijs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
 radius = 71.84706
 
 [node name="Ak47" type="Area2D" unique_id=442674607]
 z_index = -1
-script = ExtResource("1_evla6")
+script = ExtResource("1_cqh1c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763099926]
 shape = SubResource("CircleShape2D_8rbij")
@@ -17,7 +17,7 @@ shape = SubResource("CircleShape2D_8rbij")
 position = Vector2(2.000002, -2.0000012)
 rotation = -0.61086524
 scale = Vector2(0.33, 0.33)
-texture = ExtResource("2_evla6")
+texture = ExtResource("2_1nijs")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
 z_index = 100

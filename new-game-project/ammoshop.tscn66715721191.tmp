@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://d4n2nrhnttr52"]
+
+[ext_resource type="Script" uid="uid://4dw7ougjujru" path="res://ammoshop.gd" id="1_jp4um"]
+
+[node name="AmmoShop" type="CanvasLayer" unique_id=194391291]
+script = ExtResource("1_jp4um")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=119832361]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SmallAmmo" type="TextureRect" parent="HBoxContainer" unique_id=1471779855]
+layout_mode = 2
+
+[node name="MidAmmo" type="TextureRect" parent="HBoxContainer" unique_id=165186575]
+layout_mode = 2
+
+[node name="LargeAmmo" type="TextureRect" parent="HBoxContainer" unique_id=665678668]
+layout_mode = 2
+
+[node name="ShotgunAmmo" type="TextureRect" parent="HBoxContainer" unique_id=276063669]
+layout_mode = 2
+
+[node name="EnergyAmmo" type="TextureRect" parent="HBoxContainer" unique_id=264196965]
+layout_mode = 2
+
+[node name="SmallTooltip" type="PanelContainer" parent="." unique_id=988588847]
+offset_left = 287.0
+offset_right = 288.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SmallTooltip" unique_id=28709925]
+layout_mode = 2
+
+[node name="PistolRow" type="HBoxContainer" parent="SmallTooltip/VBoxContainer" unique_id=1734464513]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="SmallTooltip/VBoxContainer/PistolRow" unique_id=2053745277]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="SmallTooltip/VBoxContainer/PistolRow" unique_id=1998939836]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="SmallTooltip/VBoxContainer/PistolRow" unique_id=1606722510]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="SmallTooltip/VBoxContainer/PistolRow" unique_id=1399953596]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="SmallTooltip/VBoxContainer/PistolRow" unique_id=1972418833]
+layout_mode = 2
+
+[node name="MP5Row" type="HBoxContainer" parent="SmallTooltip/VBoxContainer" unique_id=854073403]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="SmallTooltip/VBoxContainer/MP5Row" unique_id=1216079751]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="SmallTooltip/VBoxContainer/MP5Row" unique_id=2117916902]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="SmallTooltip/VBoxContainer/MP5Row" unique_id=736473745]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="SmallTooltip/VBoxContainer/MP5Row" unique_id=968979385]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="SmallTooltip/VBoxContainer/MP5Row" unique_id=710622585]
+layout_mode = 2
+
+[node name="ShotgunTooltip" type="PanelContainer" parent="." unique_id=910002647]
+offset_left = 428.0
+offset_right = 429.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShotgunTooltip" unique_id=1842273153]
+layout_mode = 2
+
+[node name="ShotgunRow" type="HBoxContainer" parent="ShotgunTooltip/VBoxContainer" unique_id=1554173378]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="ShotgunTooltip/VBoxContainer/ShotgunRow" unique_id=2076699700]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="ShotgunTooltip/VBoxContainer/ShotgunRow" unique_id=1559881593]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="ShotgunTooltip/VBoxContainer/ShotgunRow" unique_id=749782043]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="ShotgunTooltip/VBoxContainer/ShotgunRow" unique_id=997191910]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="ShotgunTooltip/VBoxContainer/ShotgunRow" unique_id=1314092981]
+layout_mode = 2
+
+[node name="MidAmmoTooltip" type="PanelContainer" parent="." unique_id=2028582050]
+offset_left = 141.0
+offset_right = 142.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MidAmmoTooltip" unique_id=1856460737]
+layout_mode = 2
+
+[node name="M4Row" type="HBoxContainer" parent="MidAmmoTooltip/VBoxContainer" unique_id=1190133984]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="MidAmmoTooltip/VBoxContainer/M4Row" unique_id=1605575631]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="MidAmmoTooltip/VBoxContainer/M4Row" unique_id=1676239718]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="MidAmmoTooltip/VBoxContainer/M4Row" unique_id=1683193457]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="MidAmmoTooltip/VBoxContainer/M4Row" unique_id=251895992]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="MidAmmoTooltip/VBoxContainer/M4Row" unique_id=2098921368]
+layout_mode = 2
+
+[node name="AK47Row" type="HBoxContainer" parent="MidAmmoTooltip/VBoxContainer" unique_id=56337553]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="MidAmmoTooltip/VBoxContainer/AK47Row" unique_id=731849552]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="MidAmmoTooltip/VBoxContainer/AK47Row" unique_id=180025012]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="MidAmmoTooltip/VBoxContainer/AK47Row" unique_id=2078658237]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="MidAmmoTooltip/VBoxContainer/AK47Row" unique_id=1485515360]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="MidAmmoTooltip/VBoxContainer/AK47Row" unique_id=1277314814]
+layout_mode = 2
+
+[node name="LargeAmmoTooltip" type="PanelContainer" parent="." unique_id=1245634772]
+offset_left = 141.0
+offset_right = 142.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LargeAmmoTooltip" unique_id=31049051]
+layout_mode = 2
+
+[node name="SniperRow" type="HBoxContainer" parent="LargeAmmoTooltip/VBoxContainer" unique_id=1782510843]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="LargeAmmoTooltip/VBoxContainer/SniperRow" unique_id=410448407]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="LargeAmmoTooltip/VBoxContainer/SniperRow" unique_id=829467599]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="LargeAmmoTooltip/VBoxContainer/SniperRow" unique_id=1506856796]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="LargeAmmoTooltip/VBoxContainer/SniperRow" unique_id=427232202]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="LargeAmmoTooltip/VBoxContainer/SniperRow" unique_id=1795052295]
+layout_mode = 2
+
+[node name="RPGRow" type="HBoxContainer" parent="LargeAmmoTooltip/VBoxContainer" unique_id=1607936190]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="LargeAmmoTooltip/VBoxContainer/RPGRow" unique_id=896298906]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="LargeAmmoTooltip/VBoxContainer/RPGRow" unique_id=748946321]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="LargeAmmoTooltip/VBoxContainer/RPGRow" unique_id=123154200]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="LargeAmmoTooltip/VBoxContainer/RPGRow" unique_id=1383548838]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="LargeAmmoTooltip/VBoxContainer/RPGRow" unique_id=601621578]
+layout_mode = 2
+
+[node name="EnergyTooltip" type="PanelContainer" parent="." unique_id=839735680]
+offset_left = 141.0
+offset_right = 142.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EnergyTooltip" unique_id=740070717]
+layout_mode = 2
+
+[node name="RailgunRow" type="HBoxContainer" parent="EnergyTooltip/VBoxContainer" unique_id=723469901]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="EnergyTooltip/VBoxContainer/RailgunRow" unique_id=16134578]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Discription" type="Label" parent="EnergyTooltip/VBoxContainer/RailgunRow" unique_id=2018255272]
+layout_mode = 2
+
+[node name="AmmoAmount" type="Label" parent="EnergyTooltip/VBoxContainer/RailgunRow" unique_id=1359108754]
+layout_mode = 2
+
+[node name="Price" type="Label" parent="EnergyTooltip/VBoxContainer/RailgunRow" unique_id=1091805840]
+layout_mode = 2
+
+[node name="BuyButton" type="Button" parent="EnergyTooltip/VBoxContainer/RailgunRow" unique_id=1666441195]
+layout_mode = 2

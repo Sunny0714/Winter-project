@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ceguj8axmkg5d"]
+
+[ext_resource type="Script" uid="uid://b2p77f3halaj1" path="res://rpgamo.gd" id="1_2116d"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_qyqep"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5mpr5"]
+radius = 18.0
+height = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2116d"]
+radius = 113.07078
+
+[node name="RpgAmo" type="Area2D" unique_id=1541241417]
+z_index = -2
+script = ExtResource("1_2116d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150975527]
+shape = SubResource("CapsuleShape2D_5mpr5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
+scale = Vector2(0.26953125, 0.46484372)
+texture = ExtResource("2_qyqep")
+
+[node name="Explosion" type="Area2D" parent="." unique_id=391176071]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=487766856]
+shape = SubResource("CircleShape2D_2116d")
+
+[node name="Trail" type="Line2D" parent="." unique_id=1337027224]
+
+[node name="ExplosionCircle" type="Line2D" parent="." unique_id=844535357]
+
+[node name="ExplosionEffect" type="CPUParticles2D" parent="." unique_id=1063449810]

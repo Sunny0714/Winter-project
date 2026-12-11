@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ch40t5cmpmtqy"]
+
+[ext_resource type="Script" uid="uid://btcdnb2isvekm" path="res://arrow.gd" id="1_jekek"]
+
+[node name="AirDropIndicator" type="CanvasLayer" unique_id=787545626]
+
+[node name="Arrow" type="Control" parent="." unique_id=205862184]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_jekek")

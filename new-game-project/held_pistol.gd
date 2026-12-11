@@ -25,11 +25,22 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	player = get_parent()
 
+	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
+		Manager.ammo_changed.connect(_on_manager_ammo_changed)
+
 	for i in range(1, Manager.hotbar.size()):
 		if Manager.hotbar[i]["id"] == "pistol":
 			load_ammo(Manager.hotbar[i])
 			break
 
+	update_ammo_label()
+
+
+func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
+	if weapon_id != "pistol":
+		return
+
+	reserve_ammo = new_reserve
 	update_ammo_label()
 
 
@@ -76,7 +87,6 @@ func _process(delta):
 		mouse_press_blocked = false
 		return
 
-	# Detect when the pistol becomes active.
 	if visible and not was_visible:
 		fire_cooldown = 0.05
 		was_visible = true
@@ -129,6 +139,7 @@ func shoot():
 	var direction = (get_global_mouse_position() - player.global_position).normalized()
 
 	var bullet = bullet_scene.instantiate()
+	bullet.weapon_id = "pistol"
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = Transform2D(direction.angle() + PI / 2, muzzle.global_position)
 	bullet.setup(direction)

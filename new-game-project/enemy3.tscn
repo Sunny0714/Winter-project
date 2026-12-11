@@ -1,7 +1,27 @@
 [gd_scene format=3 uid="uid://yq7eg08jcfdv"]
 
 [ext_resource type="Script" uid="uid://bgxk1si1eimi5" path="res://enemy_3.gd" id="1_h8mf2"]
+[ext_resource type="PackedScene" uid="uid://w4xsyvcujvlc" path="res://damage_number.tscn" id="2_10atn"]
+[ext_resource type="Script" uid="uid://csneygnq581de" path="res://coin.gd" id="2_baq7o"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_yag85"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0t63x"]
+radius = 41.04875
+
+[sub_resource type="PackedScene" id="PackedScene_yag85"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Coin", "Area2D", "script", "CollisionShape2D", "CollisionShape2D", "shape", "Sprite2D", "Sprite2D", "scale", "texture"),
+"node_count": 3,
+"node_ids": PackedInt32Array(1596379990, 1227161986, 1832381317),
+"node_paths": [NodePath("."), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 1, 2, 0, 0, 1073741824, 0, 4, 3, -1, 1, 5, 1, 0, 1073741825, 0, 7, 6, -1, 2, 8, 2, 9, 3, 0),
+"variants": [ExtResource("2_baq7o"), SubResource("CircleShape2D_0t63x"), Vector2(0.3, 0.3), ExtResource("3_yag85")],
+"version": 3
+}
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 68.44706
@@ -16,6 +36,8 @@ corner_radius_bottom_left = 5
 [node name="Enemy" type="CharacterBody2D" unique_id=1781338760]
 collision_mask = 11
 script = ExtResource("1_h8mf2")
+coin_scene = SubResource("PackedScene_yag85")
+damage_number_scene = ExtResource("2_10atn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344690282]
 shape = SubResource("CircleShape2D_iifgy")
@@ -34,3 +56,5 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_4gyqm")
 show_percentage = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1858524114]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1557620533]

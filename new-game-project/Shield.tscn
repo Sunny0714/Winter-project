@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://720kiiqttqau"]
 
 [ext_resource type="Script" uid="uid://lrw5x4xw7av3" path="res://shield.gd" id="1_w4lj6"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_x8kry"]
+[ext_resource type="Texture2D" uid="uid://3adchcqjwxng" path="res://Neon Cyan Energy Core Orb (1).png" id="2_w4lj6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gju2f"]
-radius = 22.0
+radius = 29.0
 height = 62.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_24g56"]
@@ -18,8 +18,8 @@ z_index = 100
 shape = SubResource("CapsuleShape2D_gju2f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=936324606]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_x8kry")
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_w4lj6")
 
 [node name="Explosion" type="Area2D" parent="." unique_id=1425484053]
 

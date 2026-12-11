@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bvvrs60ajyxbi"]
+
+[ext_resource type="Script" uid="uid://b0c4ehxmrl3wq" path="res://air_drop_warning.gd" id="1_nfvbn"]
+[ext_resource type="PackedScene" uid="uid://ch40t5cmpmtqy" path="res://air_drop_indicator.tscn" id="2_g1ybf"]
+
+[node name="AirDropWarning" type="Node2D" unique_id=1947441471]
+script = ExtResource("1_nfvbn")
+indicator_scene = ExtResource("2_g1ybf")
+
+[node name="LandingCircle" type="Polygon2D" parent="." unique_id=1816461275]
+
+[node name="DirectionPointer" type="Polygon2D" parent="." unique_id=629899504]
+
+[node name="Countdown" type="Label" parent="." unique_id=161858908]
+offset_right = 40.0
+offset_bottom = 23.0

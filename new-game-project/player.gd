@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var health_indicators = $HealthIndicators
 @onready var camera = $Camera2D
 @onready var sprite = $Sprite2D
 @onready var health_bar = $CanvasLayer/HealthBar
@@ -8,7 +9,10 @@ extends CharacterBody2D
 @onready var held_grenade = null
 @onready var held_shield = null
 @onready var death_menu = get_tree().root.find_child("DeathMenu", true, false)
+@onready var money_label: Label = $CanvasLayer/MoneyLabel
+@onready var ammo_shop = $AmmoShop
 
+@export var mp5_held_scene: PackedScene
 @export var potion_held_scene: PackedScene
 @export var blue_potion_held_scene: PackedScene
 @export var purple_potion_held_scene: PackedScene
@@ -22,6 +26,7 @@ extends CharacterBody2D
 @export var dash_cooldown: float = 3.5
 @export var max_health: float = 100.0
 @export var ak47_held_scene: PackedScene
+@export var m4_held_scene: PackedScene
 @export var pistol_held_scene: PackedScene
 @export var sniper_held_scene: PackedScene
 @export var rpg_held_scene: PackedScene
@@ -35,8 +40,13 @@ extends CharacterBody2D
 @export var medkit_use_time: float = 5.0
 @export var max_shield_health: float = 100.0
 @export var max_purple_health: float = 100.0
+@export var railgun_held_scene: PackedScene
 
+var interacting_with_airdrop := false
+var active_airdrop: Node2D = null
+var held_railgun = null
 var held_blue_potion = null
+var held_pot = null
 var held_purple_potion = null
 var damage_bar_suppressed := false
 var held_potion_id := ""
@@ -54,6 +64,8 @@ var grenade_ready := true
 var shield_ready := true
 var melee_ready := true
 var held_ak = null
+var held_mp5 = null
+var held_m4 = null
 var held_pistol = null
 var held_rpg = null
 var held_sniper = null
@@ -79,10 +91,17 @@ func _ready():
 	health_bar.max_value = max_health
 	damage_bar.max_value = max_health
 	update_health_display()
+	update_money_display()
+	if not Manager.money_changed.is_connected(update_money_display):
+		Manager.money_changed.connect(update_money_display)
 	damage_bar.value = health_bar.value
 
 func _physics_process(delta):
 	if is_stunned or dead:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+	if interacting_with_airdrop:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -111,7 +130,7 @@ func _physics_process(delta):
 
 
 func _process(delta):
-	if is_stunned or dead:
+	if is_stunned or dead or interacting_with_airdrop:
 		return
 
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
@@ -149,6 +168,8 @@ func _process(delta):
 						throw_shield()
 				elif item_id == "blue_potion" and mouse_pressed:
 					use_shield_potion("blue_potion")
+				elif item_id == "potion" and mouse_pressed:
+					use_shield_potion("potion")
 				elif item_id == "purple_potion" and mouse_pressed:
 					use_shield_potion("purple_potion")
 
@@ -184,6 +205,8 @@ func _process(delta):
 func is_weapon_reloading() -> bool:
 	if is_instance_valid(held_ak) and held_ak.is_reloading:
 		return true
+	if is_instance_valid(held_m4) and held_m4.is_reloading:
+		return true
 	if is_instance_valid(held_pistol) and held_pistol.is_reloading:
 		return true
 	if is_instance_valid(held_sniper) and held_sniper.is_reloading:
@@ -192,12 +215,14 @@ func is_weapon_reloading() -> bool:
 		return true
 	if is_instance_valid(held_rpg) and held_rpg.is_reloading:
 		return true
+	if is_instance_valid(held_mp5) and held_mp5.is_reloading:
+		return true
 	return false
 
 func take_damage(amount: float):
 	if dead or amount <= 0:
 		return
-
+	interrupt_airdrop_interaction()
 	var previous_purple = purple_health
 	var previous_blue = shield_health
 	var remaining_damage = amount
@@ -229,8 +254,15 @@ func take_damage(amount: float):
 
 	if health <= 0:
 		dead = true
+		var pause_menu = get_tree().root.find_child("PauseMenu", true, false)
+		if is_instance_valid(pause_menu):
+			var pause_script = pause_menu.get_script()
+			if pause_script != null:
+				pause_menu._set_game_ui_visible(false)
+
 		cancel_medkit_use()
 		cancel_potion_use()
+		hide_player_ui()
 		if is_instance_valid(death_menu):
 			death_menu.show_death_menu()
 
@@ -335,14 +367,17 @@ func stun(duration: float = 1.5):
 	sprite.modulate = Color.WHITE
 
 func interact():
-	pass
+	if dead or is_stunned or interacting_with_airdrop:
+		return
 
-
+	for airdrop in get_tree().get_nodes_in_group("airdrops"):
+		if is_instance_valid(airdrop) and airdrop.has_method("try_interact"):
+			airdrop.try_interact(self)
 
 func equip_hotbar_item(item_id: String):
 	update_grenade_visual(item_id)
 	update_shield_visual(item_id)
-	var held_items = [held_ak, held_pistol, held_rpg, held_sniper, held_shotgun, held_medkit, held_blue_potion, held_purple_potion]
+	var held_items = [held_ak, held_m4, held_pistol, held_rpg, held_sniper, held_shotgun, held_medkit, held_blue_potion, held_purple_potion, held_pot, held_mp5]
 
 	for item in held_items:
 		if is_instance_valid(item):
@@ -359,6 +394,20 @@ func equip_hotbar_item(item_id: String):
 				held_ak = ak47_held_scene.instantiate()
 				add_child(held_ak)
 			held_ak.visible = true
+		"mp5":
+			if not is_instance_valid(held_mp5):
+				if mp5_held_scene == null:
+					return
+				held_mp5 = mp5_held_scene.instantiate()
+				add_child(held_mp5)
+			held_mp5.visible = true
+		"m4":
+			if not is_instance_valid(held_m4):
+				if m4_held_scene == null:
+					return
+				held_m4 = m4_held_scene.instantiate()
+				add_child(held_m4)
+			held_m4.visible = true
 
 		"pistol":
 			if not is_instance_valid(held_pistol):
@@ -407,6 +456,14 @@ func equip_hotbar_item(item_id: String):
 				held_blue_potion = blue_potion_held_scene.instantiate()
 				add_child(held_blue_potion)
 			held_blue_potion.visible = true
+		
+		"potion":
+			if not is_instance_valid(held_pot):
+				if potion_held_scene == null:
+					return
+				held_pot = potion_held_scene.instantiate()
+				add_child(held_pot)
+			held_pot.visible = true
 
 		"purple_potion":
 			if not is_instance_valid(held_purple_potion):
@@ -494,6 +551,48 @@ func update_shield_visual(item_id: String):
 	held_shield.position = Vector2(52, -48)
 	held_shield.rotation_degrees = 135
 	held_shield.show()
+
+
+func start_airdrop_interaction(airdrop: Node2D) -> bool:
+	if dead or is_stunned or interacting_with_airdrop:
+		return false
+
+	interacting_with_airdrop = true
+	active_airdrop = airdrop
+	velocity = Vector2.ZERO
+
+	if using_medkit:
+		cancel_medkit_use()
+	if using_potion:
+		cancel_potion_use()
+
+	_set_weapon_processing(false)
+	return true
+
+
+func end_airdrop_interaction():
+	interacting_with_airdrop = false
+	active_airdrop = null
+	velocity = Vector2.ZERO
+	_set_weapon_processing(true)
+
+
+func _set_weapon_processing(enabled: bool):
+	var weapons = [
+		held_ak,
+		held_mp5,
+		held_m4,
+		held_pistol,
+		held_rpg,
+		held_sniper,
+		held_shotgun,
+		held_railgun
+	]
+
+	for weapon in weapons:
+		if is_instance_valid(weapon):
+			weapon.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
+
 
 func use_medkit():
 	if using_medkit or dead or is_stunned or health >= max_health:
@@ -613,11 +712,12 @@ func throw_shield():
 	shield_ready = true
 
 
+
 func use_shield_potion(potion_id: String):
 	if dead or is_stunned or using_medkit or using_potion:
 		return
 
-	if health < max_health:
+	if potion_id != "potion" and health < max_health:
 		return
 
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
@@ -629,7 +729,6 @@ func use_shield_potion(potion_id: String):
 		return
 
 	var slot = Manager.hotbar[selected_slot]
-
 	if slot["id"] != potion_id or slot["amount"] <= 0:
 		return
 
@@ -639,7 +738,10 @@ func use_shield_potion(potion_id: String):
 		if shield_health >= max_shield_health:
 			return
 		potion_scene = blue_potion_held_scene
-
+	elif potion_id == "potion":
+		if health >= max_health and shield_health >= max_shield_health and purple_health >= max_purple_health:
+			return
+		potion_scene = potion_held_scene
 	elif potion_id == "purple_potion":
 		if shield_health >= max_shield_health and purple_health >= max_purple_health:
 			return
@@ -650,21 +752,28 @@ func use_shield_potion(potion_id: String):
 	if potion_scene == null:
 		return
 
-	if not is_instance_valid(held_potion) or held_potion_id != potion_id:
-		if is_instance_valid(held_potion):
-			held_potion.queue_free()
-
 	if potion_id == "blue_potion":
+		if not is_instance_valid(held_blue_potion):
+			held_blue_potion = potion_scene.instantiate()
+			add_child(held_blue_potion)
 		held_potion = held_blue_potion
-	else:
+	elif potion_id == "potion":
+		if not is_instance_valid(held_pot):
+			held_pot = potion_scene.instantiate()
+			add_child(held_pot)
+		held_potion = held_pot
+	elif potion_id == "purple_potion":
+		if not is_instance_valid(held_purple_potion):
+			held_purple_potion = potion_scene.instantiate()
+			add_child(held_purple_potion)
 		held_potion = held_purple_potion
 
-	if not is_instance_valid(held_potion):
-		return
+	for item in [held_blue_potion, held_pot, held_purple_potion]:
+		if is_instance_valid(item) and item != held_potion:
+			item.hide()
 
 	held_potion_id = potion_id
-
-	held_potion.visible = true
+	held_potion.show()
 	held_potion.set_process(true)
 	held_potion.start_use()
 
@@ -672,7 +781,6 @@ func use_shield_potion(potion_id: String):
 	potion_timer = potion_use_time
 	potion_slot = selected_slot
 	self.potion_id = potion_id
-
 
 func finish_potion_use():
 	if not using_potion:
@@ -701,14 +809,6 @@ func finish_potion_use():
 		held_potion.is_using = false
 		held_potion.hide()
 
-	if completed_potion_id == "blue_potion":
-		shield_health = min(shield_health + 25, max_shield_health)
-	elif completed_potion_id == "purple_potion":
-		if shield_health < max_shield_health:
-			shield_health = min(shield_health + 25, max_shield_health)
-		else:
-			purple_health = min(purple_health + 25, max_purple_health)
-
 	slot["amount"] -= 1
 
 	if slot["amount"] <= 0:
@@ -719,6 +819,28 @@ func finish_potion_use():
 		}
 
 	Manager.hotbar_changed.emit()
+
+	if completed_potion_id == "blue_potion":
+		shield_health = min(shield_health + 25, max_shield_health)
+	elif completed_potion_id == "purple_potion":
+		if shield_health < max_shield_health:
+			shield_health = min(shield_health + 25, max_shield_health)
+		else:
+			purple_health = min(purple_health + 25, max_purple_health)
+	elif completed_potion_id == "potion":
+		for i in range(50):
+			if health < max_health:
+				health = min(health + 0.5, max_health)
+			elif shield_health < max_shield_health:
+				shield_health = min(shield_health + 0.5, max_shield_health)
+			elif purple_health < max_purple_health:
+				purple_health = min(purple_health + 0.5, max_purple_health)
+			else:
+				break
+
+			update_health_display()
+			await get_tree().create_timer(0.1).timeout
+
 	suppress_damage_bar()
 	update_health_display()
 
@@ -773,7 +895,7 @@ func update_health_display():
 		fill_style.bg_color = Color("#38BDF8")
 	else:
 		fill_style.bg_color = Color("#10a01c")
-
+	health_indicators.update_values(health, max_health, shield_health, max_shield_health, purple_health, max_purple_health)
 	health_bar.set_health_color(fill_style.bg_color)
 	update_damage_bar()
 
@@ -785,3 +907,23 @@ func suppress_damage_bar():
 
 	damage_bar.value = get_display_health()
 	damage_bar_suppressed = false
+
+func update_money_display():
+	money_label.text = "$" + str(Manager.money)
+
+func hide_player_ui():
+	ammo_shop.hide()
+	money_label.hide()
+
+func interrupt_airdrop_interaction():
+	if not interacting_with_airdrop:
+		return
+
+	if is_instance_valid(active_airdrop) and active_airdrop.has_method("interrupt_opening"):
+		active_airdrop.interrupt_opening()
+	else:
+		end_airdrop_interaction()
+
+
+func get_airdrop_direction(target_position: Vector2) -> Vector2:
+	return (target_position - global_position).normalized()

@@ -121,6 +121,7 @@ func activate_shield():
 	$Explosion/CollisionShape2D.set_deferred("disabled", true)
 
 	create_barrier()
+	create_push_area()
 	create_hexagon_sphere()
 	create_activation_effect()
 
@@ -136,6 +137,7 @@ func activate_shield():
 func create_barrier():
 	shield_body = StaticBody2D.new()
 	shield_body.name = "ShieldBarrier"
+	shield_body.add_to_group("shield_barrier")
 	shield_body.collision_layer = 4
 	shield_body.collision_mask = 0
 
@@ -199,10 +201,8 @@ func push_enemies(delta):
 			if amount > 0.0:
 				body.velocity += direction * amount
 
-			# Gradually increase the outward movement until outside.
-			if distance < required_distance:
-				var remaining = required_distance - distance
-				body.velocity += direction * minf(remaining * 2.0, push_speed * delta)
+			var remaining = required_distance - distance
+			body.velocity += direction * minf(remaining * 2.0, push_speed * delta)
 
 	for enemy in pushed_enemies:
 		if is_instance_valid(enemy) and not current_enemies.has(enemy):

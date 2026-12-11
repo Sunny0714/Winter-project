@@ -1,3 +1,4 @@
+
 extends Node2D
 
 @export var bullet_scene: PackedScene
@@ -8,6 +9,7 @@ extends Node2D
 @export var reload_time: float = 0.6
 @export var bullet_count: int = 16
 @export var spread_angle: float = 35.0
+@export var random_spread: float = 5.0
 
 @onready var muzzle = $Muzzle
 
@@ -28,6 +30,9 @@ func _ready():
 	player = get_parent()
 	magazine_size = 4
 
+	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
+		Manager.ammo_changed.connect(_on_manager_ammo_changed)
+
 	for i in range(1, Manager.hotbar.size()):
 		if Manager.hotbar[i]["id"] == "shotgun":
 			load_ammo(Manager.hotbar[i])
@@ -35,6 +40,14 @@ func _ready():
 
 	ammo = clampi(ammo, 0, magazine_size)
 	update_inventory_ammo()
+	update_ammo_label()
+
+
+func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
+	if weapon_id != "shotgun":
+		return
+
+	reserve_ammo = new_reserve
 	update_ammo_label()
 
 
@@ -94,7 +107,13 @@ func _process(delta):
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
 	var inventory_dragging = is_instance_valid(hotbar) and hotbar.inventory_dragging
 
-	is_firing = (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not inventory_dragging and not is_mouse_over_ui() and not Input.is_action_pressed("ui_cancel") and not shot_fired_after_switch)
+	is_firing = (
+		Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		and not inventory_dragging
+		and not is_mouse_over_ui()
+		and not Input.is_action_pressed("ui_cancel")
+		and not shot_fired_after_switch
+	)
 
 	if inventory_dragging:
 		is_firing = false
@@ -122,7 +141,6 @@ func shoot():
 		return
 
 	ammo -= 1
-
 	fire_cooldown = fire_rate
 
 	next_shot_id += 1
@@ -140,6 +158,8 @@ func shoot():
 	for i in range(bullet_count):
 		var progress = float(i) / float(bullet_count - 1)
 		var angle = lerpf(-total_spread / 2.0, total_spread / 2.0, progress)
+		angle += deg_to_rad(randf_range(-random_spread, random_spread))
+
 		var direction = base_direction.rotated(angle)
 
 		var bullet = bullet_scene.instantiate()

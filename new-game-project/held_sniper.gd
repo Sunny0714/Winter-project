@@ -24,18 +24,32 @@ const RELOAD_SPEED := 300.0
 const CAMERA_ZOOM_S := Vector2(0.4, 0.4)
 const CAMERA_ZOOM_F := Vector2(0.5, 0.5)
 
+
 func _ready():
 	player = get_parent()
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
+	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
+		Manager.ammo_changed.connect(_on_manager_ammo_changed)
+
 	if is_instance_valid(player):
-		player.camera.zoom = CAMERA_ZOOM_S
+		var camera = player.get_node_or_null("Camera2D")
+		if camera != null:
+			camera.zoom = CAMERA_ZOOM_S
 
 	for i in range(1, Manager.hotbar.size()):
 		if Manager.hotbar[i]["id"] == "sniper":
 			load_ammo(Manager.hotbar[i])
 			break
 
+	update_ammo_label()
+
+
+func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
+	if weapon_id != "sniper":
+		return
+
+	reserve_ammo = new_reserve
 	update_ammo_label()
 
 

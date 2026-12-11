@@ -16,3 +16,5 @@ shape = SubResource("CapsuleShape2D_5mpr5")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
 scale = Vector2(0.1484375, 0.5859375)
 texture = ExtResource("2_6uyqa")
+
+[node name="Trail" type="Line2D" parent="." unique_id=1059774735]

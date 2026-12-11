@@ -228,12 +228,26 @@ func _unhandled_input(event):
 func _set_game_ui_visible(enabled: bool):
 	var player = get_tree().root.find_child("Player", true, false)
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
+
 	if player:
 		var health_bar = player.find_child("HealthBar", true, false)
 		var damage_bar = player.find_child("DamageBar", true, false)
+		var health_indicators = player.find_child("HealthIndicators", true, false)
+		var ammo_shop = player.find_child("AmmoShop", true, false)
+		var money_label = player.find_child("MoneyLabel", true, false)
+
+		var show_ui = enabled and not player.dead
+
 		if health_bar:
-			health_bar.visible = enabled
+			health_bar.visible = show_ui
 		if damage_bar:
-			damage_bar.visible = enabled
+			damage_bar.visible = show_ui
+		if health_indicators:
+			health_indicators.visible = show_ui
+		if ammo_shop:
+			ammo_shop.visible = show_ui
+		if money_label:
+			money_label.visible = show_ui
+
 	if hotbar:
 		hotbar.visible = enabled

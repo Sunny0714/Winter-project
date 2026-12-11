@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://do8oadu1ypf84"]
+
+[ext_resource type="Script" uid="uid://2wpd20gw1deu" path="res://air_drop_spawner.gd" id="1_spopv"]
+[ext_resource type="PackedScene" uid="uid://bvvrs60ajyxbi" path="res://air_drop_warning.tscn" id="2_ghrf8"]
+[ext_resource type="PackedScene" uid="uid://c62x6csrwb428" path="res://air_drop.tscn" id="3_5k0on"]
+
+[node name="AirDropSpawner" type="Node2D" unique_id=1989497032]
+script = ExtResource("1_spopv")
+warning_scene = ExtResource("2_ghrf8")
+airdrop_scene = ExtResource("3_5k0on")
+spawn_interval = 60.0
+warning_duration = 15.0
+
+[node name="DropTimer" type="Timer" parent="." unique_id=1940963504]

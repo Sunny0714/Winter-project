@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpufdvc2y2d6s"]
 
 [ext_resource type="Script" uid="uid://t0y8rkedulkp" path="res://enemy_2.gd" id="1_jugo2"]
+[ext_resource type="PackedScene" uid="uid://co0jhnfto1xee" path="res://coin.tscn" id="2_cp8lj"]
 [ext_resource type="PackedScene" uid="uid://w4xsyvcujvlc" path="res://damage_number.tscn" id="2_fb6pl"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_cp8lj"]
 
@@ -17,6 +18,7 @@ corner_radius_bottom_left = 5
 [node name="Enemy2" type="CharacterBody2D" unique_id=1781338760]
 collision_mask = 11
 script = ExtResource("1_jugo2")
+coin_scene = ExtResource("2_cp8lj")
 damage_number_scene = ExtResource("2_fb6pl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344690282]
@@ -36,3 +38,5 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_4gyqm")
 show_percentage = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1858524114]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=7417625]

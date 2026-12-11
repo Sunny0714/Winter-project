@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://botiaiopn3qhp"]
+
+[ext_resource type="Script" uid="uid://by00jl3l1w506" path="res://wave_spawner.gd" id="1_ryks6"]
+[ext_resource type="PackedScene" uid="uid://b7l35mbkbihx1" path="res://enemy.tscn" id="2_yc2vs"]
+[ext_resource type="PackedScene" uid="uid://yq7eg08jcfdv" path="res://enemy3.tscn" id="3_vyopw"]
+[ext_resource type="PackedScene" uid="uid://cpufdvc2y2d6s" path="res://enemy2.tscn" id="4_y7fl1"]
+
+[node name="WaveSpawner" type="Node2D" unique_id=667520087]
+script = ExtResource("1_ryks6")
+enemy_level_1 = ExtResource("2_yc2vs")
+enemy_level_2 = ExtResource("3_vyopw")
+enemy_level_3 = ExtResource("4_y7fl1")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=677911368]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=188588358]
+position = Vector2(537, -344)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints" unique_id=759249910]
+position = Vector2(-821, 205)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPoints" unique_id=1518929906]
+position = Vector2(-565, -266)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=2075280064]
+position = Vector2(493, 315)

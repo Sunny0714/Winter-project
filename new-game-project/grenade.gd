@@ -79,21 +79,25 @@ func launch(direction: Vector2, target_position: Vector2):
 		linear_velocity = direction.normalized() * 800.0
 	angular_velocity = rotation_speed
 
+
+
 func explode():
 	if exploded:
 		return
 
 	exploded = true
+	set_physics_process(false)
 	freeze = true
-	$Sprite2D.hide()
-
+	var explosion_position = global_position
 	var player = get_tree().get_first_node_in_group("player")
 	if is_instance_valid(player) and player.has_method("screen_shake"):
-		player.screen_shake(12.0)
+		player.screen_shake(20.0)
 
-	await get_tree().physics_frame
+	$Sprite2D.hide()
 
 	var explosion_shape = $Explosion/CollisionShape2D
+	explosion_shape.global_position = explosion_position
+
 	var query = PhysicsShapeQueryParameters2D.new()
 	query.shape = explosion_shape.shape
 	query.transform = explosion_shape.global_transform
@@ -102,12 +106,13 @@ func explode():
 	query.collide_with_areas = true
 	query.exclude = [get_rid()]
 
-	var results = get_world_2d().direct_space_state.intersect_shape(query, 64)
+	var results = get_world_2d().direct_space_state.intersect_shape(query, 128)
 	var hit_targets: Array = []
+
 	for result in results:
 		var target = result["collider"]
 
-		while target != null and not target.is_in_group("enemy") and not target.is_in_group("player"):
+		while target != null and not target.is_in_group("enemies") and not target.is_in_group("player"):
 			target = target.get_parent()
 
 		if target == null or target in hit_targets:
@@ -115,37 +120,55 @@ func explode():
 
 		hit_targets.append(target)
 
-		var distance = global_position.distance_to(target.global_position)
+		var distance = explosion_position.distance_to(target.global_position)
 		var damage_factor = 1.0 - clampf(distance / explosion_radius, 0.0, 1.0)
 
 		if damage_factor <= 0.0:
 			continue
 
-		var direction = (target.global_position - global_position).normalized()
+		var knockback_direction = (target.global_position - explosion_position).normalized()
 
-		if direction == Vector2.ZERO:
-			direction = Vector2.RIGHT
+		if knockback_direction == Vector2.ZERO:
+			knockback_direction = Vector2.RIGHT
 
 		if target.has_method("take_damage"):
 			target.take_damage(max_damage * damage_factor)
 
 		if target.has_method("apply_knockback"):
-			target.apply_knockback(direction, knockback_force * damage_factor)
+			target.apply_knockback(knockback_direction, knockback_force * damage_factor)
 
 	var ripple = $Explosion/Ripple
 	ripple.clear_points()
+	ripple.top_level = true
+	ripple.global_position = explosion_position
+	ripple.scale = Vector2.ONE
+	ripple.modulate = Color.WHITE
+	ripple.width = 8.0
+	ripple.default_color = Color("#D0D3D6")
+	ripple.closed = false
+	ripple.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	ripple.end_cap_mode = Line2D.LINE_CAP_ROUND
+	ripple.joint_mode = Line2D.LINE_JOINT_ROUND
 
-	for i in range(33):
-		var angle = TAU * i / 32.0
-		ripple.add_point(Vector2(cos(angle), sin(angle)))
+	var start_radius = 15.0
+	var gap_size = 0.25
+	var start_angle = -PI / 2.0 + gap_size / 2.0
+	var end_angle = TAU - PI / 2.0 - gap_size / 2.0
 
-	ripple.scale = Vector2.ZERO
-	ripple.modulate = Color.GRAY
+	for i in range(129):
+		var angle = lerpf(start_angle, end_angle, float(i) / 128.0)
+		ripple.add_point(Vector2(cos(angle), sin(angle)) * start_radius)
+
+	for i in range(81):
+		var angle = lerpf(start_angle, end_angle, float(i) / 80.0)
+		ripple.add_point(Vector2(cos(angle), sin(angle)) * start_radius)
+
 	ripple.show()
 
 	var tween = create_tween()
-	tween.tween_property(ripple, "scale", Vector2.ONE * explosion_radius / 5, 0.3)
-	tween.parallel().tween_property(ripple, "modulate:a", 0.0, 0.3)
+	tween.set_parallel(true)
+	tween.tween_property(ripple, "scale", Vector2.ONE * (explosion_radius / start_radius), 0.35)
+	tween.tween_property(ripple, "modulate:a", 0.0, 0.35)
 
 	await tween.finished
 	queue_free()

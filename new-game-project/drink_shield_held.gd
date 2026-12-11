@@ -1,4 +1,3 @@
-
 extends Node2D
 
 @export var reload_indicator_scene: PackedScene

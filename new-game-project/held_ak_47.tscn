@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://de5q5mo75agp"]
+[gd_scene format=3 uid="uid://dto6h0qpo7yx5"]
 
 [ext_resource type="Script" uid="uid://b5uit70wuumsh" path="res://held_ak_47.gd" id="1_taanm"]
 [ext_resource type="PackedScene" uid="uid://dwf5mjpf1hqvm" path="res://bullet_mid.tscn" id="2_llsjb"]

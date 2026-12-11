@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c62x6csrwb428"]
+
+[ext_resource type="Script" uid="uid://b85v8dlatflxr" path="res://air_drop.gd" id="1_hl30c"]
+[ext_resource type="PackedScene" uid="uid://bnoh02m01i34u" path="res://ak47.tscn" id="2_ackgp"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_pp6jb"]
+[ext_resource type="PackedScene" uid="uid://do3ow7uwckapq" path="res://pistol.tscn" id="3_quyq3"]
+[ext_resource type="PackedScene" uid="uid://b88ym1wkhagfl" path="res://rpg.tscn" id="4_tk278"]
+[ext_resource type="PackedScene" uid="uid://ccm545so4irf8" path="res://held_sniper.tscn" id="5_6808o"]
+[ext_resource type="PackedScene" uid="uid://ctr3e8sbob3nj" path="res://m4.tscn" id="6_hspuo"]
+[ext_resource type="PackedScene" uid="uid://dbeyqm86pf0w2" path="res://mp5.tscn" id="7_482tl"]
+[ext_resource type="PackedScene" uid="uid://ba125t18f3k5r" path="res://shotgun.tscn" id="8_whmuk"]
+[ext_resource type="PackedScene" uid="uid://i75n6ogtvyv0" path="res://ShieldThrown.tscn" id="9_dxqxm"]
+[ext_resource type="PackedScene" uid="uid://dkladu8vimfwc" path="res://nade.tscn" id="10_40x68"]
+[ext_resource type="PackedScene" uid="uid://duglio1dtkprf" path="res://PotionDrop.tscn" id="11_65xjg"]
+[ext_resource type="PackedScene" uid="uid://dcriru5fpw5om" path="res://PurpleShieldDrop.tscn" id="12_vhyna"]
+[ext_resource type="PackedScene" uid="uid://cbm57l3a3ngym" path="res://BlueShieldDrop.tscn" id="13_ajh21"]
+[ext_resource type="PackedScene" uid="uid://7mlwgkl4a3t5" path="res://MedkitUse.tscn" id="14_qbrfx"]
+[ext_resource type="PackedScene" uid="uid://buhqrthlpqt5h" path="res://air_drop_ui.tscn" id="15_tb2cd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_indt4"]
+size = Vector2(216, 215)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5djdj"]
+radius = 178.10109
+
+[node name="AirDrop" type="CharacterBody2D" unique_id=702679126]
+script = ExtResource("1_hl30c")
+weapon_drop_scenes = Array[PackedScene]([ExtResource("2_ackgp"), ExtResource("3_quyq3"), ExtResource("4_tk278"), ExtResource("5_6808o"), ExtResource("6_hspuo"), ExtResource("7_482tl"), ExtResource("8_whmuk")])
+healing_drop_scenes = Array[PackedScene]([ExtResource("9_dxqxm"), ExtResource("10_40x68"), ExtResource("11_65xjg"), ExtResource("12_vhyna"), ExtResource("13_ajh21"), ExtResource("14_qbrfx")])
+airdrop_ui_scene = ExtResource("15_tb2cd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2080260408]
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("2_pp6jb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1677045951]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_indt4")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=180234489]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1096737573]
+shape = SubResource("CircleShape2D_5djdj")
+
+[node name="InteractionText" type="RichTextLabel" parent="." unique_id=1379690730]
+offset_right = 336.0
+offset_bottom = 40.0
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=1976680098]
+
+[node name="InteractionTimer" type="Timer" parent="." unique_id=1378512836]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcriru5fpw5om"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_ad15x"]
 [ext_resource type="Script" uid="uid://7a24wlw7r0ay" path="res://purple_shield_drop.gd" id="1_ep1e3"]
+[ext_resource type="Texture2D" uid="uid://6g0mrhqhakf5" path="res://PNG/Pixel-Art Purple Potion Flask (1) (1).png" id="2_ep1e3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
 radius = 71.84706
@@ -14,9 +14,10 @@ script = ExtResource("1_ep1e3")
 shape = SubResource("CircleShape2D_8rbij")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
-position = Vector2(0, -4)
-scale = Vector2(0.2, 0.35)
-texture = ExtResource("1_ad15x")
+position = Vector2(-1, 2)
+rotation = 0.034906585
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_ep1e3")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
 z_index = 1000

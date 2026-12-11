@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://buhqrthlpqt5h"]
+
+[ext_resource type="Script" uid="uid://cpwoixknx25jp" path="res://air_drop_ui.gd" id="1_iecxc"]
+[ext_resource type="Script" uid="uid://bli3h25dnt71p" path="res://lock_circle.gd" id="2_v5kn5"]
+
+[node name="AirDropUI" type="CanvasLayer" unique_id=807375802]
+script = ExtResource("1_iecxc")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1689826201]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainPanel" type="Panel" parent="." unique_id=430353305]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="MainPanel" unique_id=1988796696]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TimerLabel" type="Label" parent="MainPanel" unique_id=67922156]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="LockCircle" type="Control" parent="MainPanel" unique_id=1255094213]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_v5kn5")
+
+[node name="TimerArea" type="Polygon2D" parent="MainPanel/LockCircle" unique_id=889360968]
+
+[node name="MovingLine" type="Line2D" parent="MainPanel/LockCircle" unique_id=869480347]
+
+[node name="PhaseLabel" type="Label" parent="MainPanel" unique_id=896492662]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="InstructionLabel" type="Label" parent="MainPanel" unique_id=1881114773]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="RewardLabel" type="RichTextLabel" parent="MainPanel" unique_id=365655493]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ClaimButton" type="Button" parent="MainPanel" unique_id=558220224]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

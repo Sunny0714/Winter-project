@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://6isnl5snmjnp"]
+
+[ext_resource type="Script" uid="uid://bmmxjudsu0iws" path="res://health_indicators.gd" id="1_nx8ql"]
+[ext_resource type="Texture2D" uid="uid://clw15r4sy4n7y" path="res://PNG/Health (1).png" id="2_xckai"]
+[ext_resource type="Texture2D" uid="uid://b6kummnfn036k" path="res://PNG/Blue (1).png" id="3_bq2x1"]
+[ext_resource type="Texture2D" uid="uid://dhmisr63ufpbb" path="res://PNG/Purple (1).png" id="4_oluwf"]
+[ext_resource type="Texture2D" uid="uid://cnjxnobackvim" path="res://PNG/Pixel Blue Potion Vial (1).png" id="5_oluwf"]
+[ext_resource type="Texture2D" uid="uid://6g0mrhqhakf5" path="res://PNG/Pixel-Art Purple Potion Flask (1) (1).png" id="6_oluwf"]
+[ext_resource type="Texture2D" uid="uid://b1x1nxxqngkfb" path="res://PNG/Medkit-removebg-preview.png" id="7_oluwf"]
+[ext_resource type="Texture2D" uid="uid://bwgfl01gqmd10" path="res://PNG/Neon Pixel Healing Potion.png" id="7_uhjlq"]
+
+[node name="HealthIndicators" type="CanvasLayer" unique_id=194391291]
+visible = false
+script = ExtResource("1_nx8ql")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=119832361]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthIndicator" type="Control" parent="HBoxContainer" unique_id=1798108267]
+layout_mode = 2
+
+[node name="HealthPercentage" type="Label" parent="HBoxContainer" unique_id=1899326764]
+layout_mode = 2
+
+[node name="HealthIcon" type="TextureRect" parent="HBoxContainer" unique_id=836515548]
+layout_mode = 2
+texture = ExtResource("2_xckai")
+
+[node name="BlueIndicator" type="Control" parent="HBoxContainer" unique_id=1959481703]
+layout_mode = 2
+
+[node name="BluePercentage" type="Label" parent="HBoxContainer" unique_id=974949807]
+layout_mode = 2
+
+[node name="BlueIcon" type="TextureRect" parent="HBoxContainer" unique_id=932827354]
+layout_mode = 2
+texture = ExtResource("3_bq2x1")
+
+[node name="PurpleIndicator" type="Control" parent="HBoxContainer" unique_id=2075333231]
+layout_mode = 2
+
+[node name="PurplePercentage" type="Label" parent="HBoxContainer" unique_id=371247980]
+layout_mode = 2
+
+[node name="PurpleIcon" type="TextureRect" parent="HBoxContainer" unique_id=1713879056]
+layout_mode = 2
+texture = ExtResource("4_oluwf")
+
+[node name="BlueTooltip" type="PanelContainer" parent="." unique_id=988588847]
+offset_left = 287.0
+offset_right = 288.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BlueTooltip" unique_id=28709925]
+layout_mode = 2
+
+[node name="BlueRow" type="HBoxContainer" parent="BlueTooltip/VBoxContainer" unique_id=1734464513]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="BlueTooltip/VBoxContainer/BlueRow" unique_id=1998939836]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="BlueTooltip/VBoxContainer/BlueRow" unique_id=2053745277]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_oluwf")
+expand_mode = 1
+
+[node name="PurpleRow" type="HBoxContainer" parent="BlueTooltip/VBoxContainer" unique_id=854073403]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="BlueTooltip/VBoxContainer/PurpleRow" unique_id=2117916902]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="BlueTooltip/VBoxContainer/PurpleRow" unique_id=1216079751]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_oluwf")
+expand_mode = 1
+
+[node name="HybridRow" type="HBoxContainer" parent="BlueTooltip/VBoxContainer" unique_id=598320121]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="BlueTooltip/VBoxContainer/HybridRow" unique_id=107672394]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="BlueTooltip/VBoxContainer/HybridRow" unique_id=1407287714]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_uhjlq")
+expand_mode = 1
+
+[node name="PurpleTooltip" type="PanelContainer" parent="." unique_id=910002647]
+offset_left = 428.0
+offset_right = 429.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PurpleTooltip" unique_id=1842273153]
+layout_mode = 2
+
+[node name="PurpleRow" type="HBoxContainer" parent="PurpleTooltip/VBoxContainer" unique_id=1554173378]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="PurpleTooltip/VBoxContainer/PurpleRow" unique_id=1559881593]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="PurpleTooltip/VBoxContainer/PurpleRow" unique_id=2076699700]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_oluwf")
+expand_mode = 1
+
+[node name="HybridRow" type="HBoxContainer" parent="PurpleTooltip/VBoxContainer" unique_id=1515204810]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="PurpleTooltip/VBoxContainer/HybridRow" unique_id=1548315892]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="PurpleTooltip/VBoxContainer/HybridRow" unique_id=148353379]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_uhjlq")
+expand_mode = 1
+
+[node name="HealthTooltip" type="PanelContainer" parent="." unique_id=2028582050]
+offset_left = 141.0
+offset_right = 142.0
+offset_bottom = 128.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealthTooltip" unique_id=1856460737]
+layout_mode = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="HealthTooltip/VBoxContainer" unique_id=1190133984]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="HealthTooltip/VBoxContainer/HealthRow" unique_id=1676239718]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HealthTooltip/VBoxContainer/HealthRow" unique_id=1605575631]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_oluwf")
+expand_mode = 1
+
+[node name="HybridRow" type="HBoxContainer" parent="HealthTooltip/VBoxContainer" unique_id=56337553]
+layout_mode = 2
+
+[node name="Discriptions" type="Label" parent="HealthTooltip/VBoxContainer/HybridRow" unique_id=180025012]
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="HealthTooltip/VBoxContainer/HybridRow" unique_id=731849552]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_uhjlq")
+expand_mode = 1

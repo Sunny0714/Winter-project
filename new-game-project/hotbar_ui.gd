@@ -4,6 +4,8 @@ extends Control
 @export var blue_potion_drop_scene: PackedScene
 @export var purple_potion_drop_scene: PackedScene
 @export var ak47_drop_scene: PackedScene
+@export var mp5_drop_scene: PackedScene
+@export var m4_drop_scene: PackedScene
 @export var pistol_drop_scene: PackedScene
 @export var grenade_drop_scene: PackedScene
 @export var shield_drop_scene: PackedScene
@@ -11,14 +13,19 @@ extends Control
 @export var shotgun_drop_scene: PackedScene
 @export var sniper_drop_scene: PackedScene
 @export var rpg_drop_scene: PackedScene
+@export var railgun_drop_scene: PackedScene
+
 @export var potion_icon: Texture2D
 @export var blue_potion_icon: Texture2D
 @export var purple_potion_icon: Texture2D
 @export var ak47_icon: Texture2D
+@export var mp5_icon: Texture2D
+@export var m4_icon: Texture2D
 @export var pistol_icon: Texture2D
 @export var rpg_icon: Texture2D
 @export var sniper_icon: Texture2D
 @export var shotgun_icon: Texture2D
+@export var railgun_icon: Texture2D
 @export var medkit_icon: Texture2D
 @export var grenade_icon: Texture2D
 @export var shield_icon: Texture2D
@@ -92,6 +99,20 @@ func update_hotbar():
 				image.scale = Vector2(1.45, 1.45)
 				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 120))
 
+			"mp5":
+				icon = mp5_icon
+				image.position = Vector2(7, 4)
+				image.rotation_degrees = -35
+				image.scale = Vector2(1.45, 1.45)
+				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 240))
+
+			"m4":
+				icon = m4_icon
+				image.position = Vector2(8.5, 7)
+				image.rotation_degrees = -35
+				image.scale = Vector2(1.45, 1.45)
+				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 180))
+
 			"pistol":
 				icon = pistol_icon
 				image.position = Vector2(7, 5.5)
@@ -101,9 +122,9 @@ func update_hotbar():
 
 			"rpg":
 				icon = rpg_icon
-				image.position = Vector2(0, 0)
-				image.rotation_degrees = 0
-				image.scale = Vector2(1, 1)
+				image.position = Vector2(6, 5)
+				image.rotation_degrees = -35
+				image.scale = Vector2(1.2, 1.2)
 				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 3))
 
 			"sniper":
@@ -119,6 +140,13 @@ func update_hotbar():
 				image.rotation_degrees = -33.1
 				image.scale = Vector2(1.4, 1.4)
 				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 12))
+
+			"railgun":
+				icon = railgun_icon
+				image.position = Vector2(7, 5)
+				image.rotation_degrees = -35
+				image.scale = Vector2(1.3, 1.3)
+				ammo_text = str(item["amount"]) + "/" + str(item.get("reserve", 20))
 
 			"medkit":
 				icon = medkit_icon
@@ -136,29 +164,30 @@ func update_hotbar():
 
 			"shield":
 				icon = shield_icon
-				image.position = Vector2(7.5, 5)
-				image.rotation_degrees = 35
-				image.scale = Vector2(0.7, 0.7)
+				image.position = Vector2(7, 5.5)
+				image.rotation_degrees = 0
+				image.scale = Vector2(1, 1)
 				ammo_text = str(item["amount"])
 
 			"blue_potion":
 				icon = blue_potion_icon
-				image.position = Vector2(7.5, 5)
-				image.rotation_degrees = 0
-				image.scale = Vector2(0.1, 0.35)
+				image.position = Vector2(6, 6)
+				image.rotation_degrees = 32
+				image.scale = Vector2(1.1, 1.1)
 				ammo_text = str(item["amount"])
 
 			"purple_potion":
 				icon = purple_potion_icon
-				image.position = Vector2(0.2, 0.35)
-				image.rotation_degrees = 0
-				image.scale = Vector2(0.2, 0.35)
+				image.position = Vector2(6, 6.5)
+				image.rotation_degrees = 13
+				image.scale = Vector2(1.1, 1.1)
 				ammo_text = str(item["amount"])
+
 			"potion":
-				icon = purple_potion_icon
-				image.position = Vector2(0.2, 0.35)
-				image.rotation_degrees = 0
-				image.scale = Vector2(0.2, 0.35)
+				icon = potion_icon
+				image.position = Vector2(8, 5.5)
+				image.rotation_degrees = 24
+				image.scale = Vector2(1.1, 1.1)
 				ammo_text = str(item["amount"])
 
 		image.texture = icon
@@ -184,6 +213,10 @@ func drop_item_from_slot(slot_index: int):
 	match item_id:
 		"ak47":
 			drop_scene = ak47_drop_scene
+		"mp5":
+			drop_scene = mp5_drop_scene
+		"m4":
+			drop_scene = m4_drop_scene
 		"pistol":
 			drop_scene = pistol_drop_scene
 		"grenade":
@@ -198,12 +231,14 @@ func drop_item_from_slot(slot_index: int):
 			drop_scene = sniper_drop_scene
 		"rpg":
 			drop_scene = rpg_drop_scene
+		"railgun":
+			drop_scene = railgun_drop_scene
 		"blue_potion":
 			drop_scene = blue_potion_drop_scene
 		"purple_potion":
 			drop_scene = purple_potion_drop_scene
 		"potion":
-			drop_scene = purple_potion_drop_scene
+			drop_scene = potion_drop_scene
 		_:
 			return
 
@@ -226,7 +261,7 @@ func drop_item_from_slot(slot_index: int):
 	drop.global_position = player.global_position + Vector2(40, 0)
 
 	match item_id:
-		"ak47", "pistol":
+		"ak47", "mp5", "pistol", "m4", "shotgun", "sniper", "rpg", "railgun":
 			drop.set("weapon_data", removed_item)
 		"grenade":
 			drop.set("grenade_amount", removed_item["amount"])
@@ -234,11 +269,7 @@ func drop_item_from_slot(slot_index: int):
 			drop.set("shield_amount", removed_item["amount"])
 		"medkit":
 			drop.set("medkit_amount", removed_item["amount"])
-		"blue_potion":
-			drop.set("item_amount", removed_item["amount"])
-		"purple_potion":
-			drop.set("item_amount", removed_item["amount"])
-		"potion":
+		"blue_potion", "purple_potion", "potion":
 			drop.set("item_amount", removed_item["amount"])
 
 func consume_medkit(slot_index: int) -> bool:

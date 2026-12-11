@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://duglio1dtkprf"]
+
+[ext_resource type="Script" uid="uid://byo4o1dumlfqv" path="res://potion_drop.gd" id="1_vmxi6"]
+[ext_resource type="Texture2D" uid="uid://bwgfl01gqmd10" path="res://PNG/Neon Pixel Healing Potion.png" id="2_vmxi6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
+radius = 71.84706
+
+[node name="PotionDrop" type="Area2D" unique_id=442674607]
+z_index = -1
+script = ExtResource("1_vmxi6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763099926]
+shape = SubResource("CircleShape2D_8rbij")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
+position = Vector2(0, 3)
+rotation = 0.41887903
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_vmxi6")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
+z_index = 1000
+offset_left = -76.0
+offset_top = 23.0
+offset_right = 76.0
+offset_bottom = 63.0
+scroll_active = false

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbm57l3a3ngym"]
 
 [ext_resource type="Script" uid="uid://ealgmtq8uw3y" path="res://blue_shield_use.gd" id="1_56th3"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_56th3"]
+[ext_resource type="Texture2D" uid="uid://cnjxnobackvim" path="res://PNG/Pixel Blue Potion Vial (1).png" id="2_56th3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
 radius = 71.84706
@@ -14,8 +14,9 @@ script = ExtResource("1_56th3")
 shape = SubResource("CircleShape2D_8rbij")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
-position = Vector2(0, -4)
-scale = Vector2(0.1, 0.35)
+position = Vector2(0, 3)
+rotation = 0.20943952
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("2_56th3")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]

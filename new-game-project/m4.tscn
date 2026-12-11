@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ctr3e8sbob3nj"]
+
+[ext_resource type="Script" uid="uid://855l83p0wu4v" path="res://m4.gd" id="1_mblhj"]
+[ext_resource type="Texture2D" uid="uid://d2l50dkxx10eq" path="res://PNG/M4-removebg-preview.png" id="2_mblhj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
+radius = 71.84706
+
+[node name="M4" type="Area2D" unique_id=442674607]
+z_index = -1
+script = ExtResource("1_mblhj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763099926]
+shape = SubResource("CircleShape2D_8rbij")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
+position = Vector2(5.9999995, 5.999999)
+rotation = -0.61086524
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("2_mblhj")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
+z_index = 100
+offset_left = -76.0
+offset_top = 23.0
+offset_right = 76.0
+offset_bottom = 63.0
+scroll_active = false

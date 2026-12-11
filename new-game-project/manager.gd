@@ -1,9 +1,13 @@
 extends Node
 
+signal money_changed
 signal hotbar_changed
+signal ammo_changed(weapon_id: String, reserve: int)
 
 var vision: bool = false
 var inventory: String = "none"
+var money: int = 200
+
 var hotbar: Array[Dictionary] = [
 	{"id": "melee", "amount": 1, "max_stack": 1},
 	{"id": "", "amount": 0, "max_stack": 0},
@@ -36,12 +40,12 @@ func add_item(item_id: String, amount: int, max_stack: int = 99, data: Dictionar
 		max_stack = 2
 	elif item_id == "blue_potion":
 		max_stack = 4
+	elif item_id == "potion":
+		max_stack = 2
 	elif item_id == "purple_potion":
 		max_stack = 2
-	elif item_id == "potion":
-		max_stack = 4
 
-	if item_id in ["ak47", "sniper", "rpg", "shotgun", "pistol"]:
+	if item_id in ["ak47", "sniper", "rpg", "shotgun", "pistol", "m4", "mp5"]:
 		var default_reserve = 120
 
 		match item_id:
@@ -51,6 +55,14 @@ func add_item(item_id: String, amount: int, max_stack: int = 99, data: Dictionar
 				default_reserve = 3
 			"shotgun":
 				default_reserve = 12
+			"ak47":
+				default_reserve = 150
+			"m4":
+				default_reserve = 180
+			"pistol":
+				default_reserve = 120
+			"mp5":
+				default_reserve = 240
 
 		for i in range(1, 6):
 			if hotbar[i]["id"] == "":
@@ -96,7 +108,7 @@ func add_item(item_id: String, amount: int, max_stack: int = 99, data: Dictionar
 					if amount <= 0:
 						break
 
-	if amount != (0 if item_id in ["ak47", "sniper", "rpg", "shotgun", "pistol"] and added_slot != -1 else amount) or added_slot != -1:
+	if amount != (0 if item_id in ["m4", "ak47", "sniper", "rpg", "shotgun", "pistol", "mp5"] and added_slot != -1 else amount) or added_slot != -1:
 		hotbar_changed.emit()
 
 		if auto_equip and added_slot != -1:
@@ -137,3 +149,34 @@ func reset_inventory():
 	]
 	inventory = "none"
 	hotbar_changed.emit()
+
+func purchase_ammo(weapon_id: String, price: int, ammo_amount: int, max_reserve: int) -> bool:
+	if price < 0 or ammo_amount <= 0:
+		return false
+	if money < price:
+		return false
+
+	for i in range(1, 6):
+		if hotbar[i]["id"] == weapon_id:
+			var current_reserve = int(hotbar[i].get("reserve", 0))
+			var actual_amount = mini(ammo_amount, max_reserve - current_reserve)
+
+			if actual_amount <= 0:
+				return false
+
+			money -= price
+			money_changed.emit()
+			hotbar[i]["reserve"] = current_reserve + actual_amount
+			hotbar_changed.emit()
+			ammo_changed.emit(weapon_id, current_reserve + actual_amount)
+			return true
+
+	return false
+
+func set_weapon_reserve(weapon_id: String, amount: int):
+	for i in range(1, 6):
+		if hotbar[i]["id"] == weapon_id:
+			hotbar[i]["reserve"] = amount
+			hotbar_changed.emit()
+			ammo_changed.emit(weapon_id, amount)
+			return

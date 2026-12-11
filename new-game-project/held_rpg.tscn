@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cwwn53ud2qan8"]
+
+[ext_resource type="Script" uid="uid://d03yibar3kfes" path="res://held_rpg.gd" id="1_py8id"]
+[ext_resource type="PackedScene" uid="uid://ceguj8axmkg5d" path="res://rpgamo.tscn" id="2_wx4sd"]
+[ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_kmubb"]
+[ext_resource type="Texture2D" uid="uid://dc2glcgthwt34" path="res://PNG/RPG top.png" id="4_wx4sd"]
+
+[node name="HeldSniper" type="Node2D" unique_id=542782426]
+script = ExtResource("1_py8id")
+bullet_scene = ExtResource("2_wx4sd")
+reload_indicator_scene = ExtResource("3_kmubb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452672392]
+position = Vector2(12, -35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_wx4sd")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
+position = Vector2(0, -109)

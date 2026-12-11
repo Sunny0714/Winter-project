@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://co0jhnfto1xee"]
+
+[ext_resource type="Script" uid="uid://csneygnq581de" path="res://coin.gd" id="1_0t63x"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_v7riw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0t63x"]
+radius = 41.04875
+
+[node name="Coin" type="Area2D" unique_id=1596379990]
+script = ExtResource("1_0t63x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227161986]
+shape = SubResource("CircleShape2D_0t63x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1832381317]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_v7riw")

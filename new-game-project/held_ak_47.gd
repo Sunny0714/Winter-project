@@ -1,11 +1,13 @@
+
 extends Node2D
 
 @export var bullet_scene: PackedScene
 @export var reload_indicator_scene: PackedScene
-@export var fire_rate: float = 0.12
+@export var fire_rate: float = 0.4
+@export var burst_interval: float = 0.04
 @export var magazine_size: int = 30
-@export var reserve_ammo: int = 120
-@export var reload_time: float = 1.5
+@export var reserve_ammo: int = 150
+@export var reload_time: float = 2
 
 @onready var muzzle = $Muzzle
 
@@ -19,10 +21,17 @@ var is_firing := false
 var player
 var mouse_press_blocked := false
 
+var burst_shots_left := 0
+var burst_direction := Vector2.ZERO
+var burst_timer := 0.0
+
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	player = get_parent()
+
+	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
+		Manager.ammo_changed.connect(_on_manager_ammo_changed)
 
 	if reload_indicator_scene:
 		reload_indicator = reload_indicator_scene.instantiate()
@@ -33,6 +42,14 @@ func _ready():
 			load_ammo(Manager.hotbar[i])
 			break
 
+	update_ammo_label()
+
+
+func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
+	if weapon_id != "ak47":
+		return
+
+	reserve_ammo = new_reserve
 	update_ammo_label()
 
 
@@ -75,12 +92,12 @@ func _process(delta):
 		mouse_press_blocked = false
 		return
 
-	# Detect when the AK becomes active.
 	if visible and not was_visible:
 		fire_cooldown = 0.05
 		was_visible = true
 	elif not visible:
 		was_visible = false
+		burst_shots_left = 0
 
 	if not is_instance_valid(player) or not visible:
 		return
@@ -111,6 +128,14 @@ func _process(delta):
 
 	player.speed = 490.0 if is_firing else 500.0
 
+	if burst_shots_left > 0:
+		burst_timer -= delta
+
+		if burst_timer <= 0.0:
+			fire_burst_bullet()
+
+		return
+
 	if is_firing and fire_cooldown <= 0.0 and not is_reloading:
 		if ammo > 0:
 			shoot()
@@ -122,22 +147,36 @@ func shoot():
 	if bullet_scene == null or not is_instance_valid(muzzle):
 		return
 
-	ammo -= 1
 	fire_cooldown = fire_rate
+	burst_direction = (get_global_mouse_position() - player.global_position).normalized()
+	burst_shots_left = mini(5, ammo)
 
-	var direction = (get_global_mouse_position() - player.global_position).normalized()
+	fire_burst_bullet()
+
+
+func fire_burst_bullet():
+	if bullet_scene == null or not is_instance_valid(muzzle):
+		burst_shots_left = 0
+		return
 
 	var bullet = bullet_scene.instantiate()
+	bullet.weapon_id = "ak47"
 	get_tree().current_scene.add_child(bullet)
-	bullet.global_transform = Transform2D(direction.angle() + PI / 2, muzzle.global_position)
-	bullet.setup(direction)
+	bullet.global_transform = Transform2D(burst_direction.angle() + PI / 2, muzzle.global_position)
+	bullet.setup(burst_direction)
+
+	ammo -= 1
+	burst_shots_left -= 1
+	burst_timer = burst_interval
 
 	update_inventory_ammo()
-	player.screen_shake(2.0)
 	update_ammo_label()
 
-	if ammo <= 0:
-		reload_weapon()
+	if burst_shots_left <= 0:
+		player.screen_shake(4.0)
+
+		if ammo <= 0:
+			reload_weapon()
 
 
 func reload_weapon():

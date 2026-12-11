@@ -21,6 +21,7 @@ Manager="*uid://c55chbo8fvfga"
 
 [display]
 
+window/size/viewport_width=1320
 window/stretch/mode="canvas_items"
 
 [input]

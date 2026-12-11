@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b88ym1wkhagfl"]
+
+[ext_resource type="Script" uid="uid://d0wc1s56duu8a" path="res://rpg.gd" id="1_n0ctt"]
+[ext_resource type="Texture2D" uid="uid://ca6pjajjkshp7" path="res://PNG/RPGRPG.png" id="2_n0ctt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8rbij"]
+radius = 111.75867
+
+[node name="RPG" type="Area2D" unique_id=442674607]
+z_index = -1
+script = ExtResource("1_n0ctt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763099926]
+shape = SubResource("CircleShape2D_8rbij")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1312435609]
+position = Vector2(1.1505308, 1.1976357)
+rotation = -0.58294
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("2_n0ctt")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1276583388]
+z_index = 100
+offset_left = -76.0
+offset_top = 23.0
+offset_right = 76.0
+offset_bottom = 63.0
+scroll_active = false
