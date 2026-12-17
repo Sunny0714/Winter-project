@@ -1,3 +1,4 @@
+
 extends Node2D
 
 @export var bullet_scene: PackedScene
@@ -8,6 +9,9 @@ extends Node2D
 @export var reload_time: float = 0.8
 
 @onready var muzzle = $Muzzle
+
+var weapon_id := "pistol"
+var instance_id: int = -1
 
 var was_visible := false
 var wait_for_mouse_release := false
@@ -28,19 +32,28 @@ func _ready():
 	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
 		Manager.ammo_changed.connect(_on_manager_ammo_changed)
 
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "pistol":
-			load_ammo(Manager.hotbar[i])
-			break
-
+	load_weapon_instance()
 	update_ammo_label()
 
 
-func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
-	if weapon_id != "pistol":
+func load_weapon_instance():
+	if instance_id == -1:
+		return
+
+	for i in range(1, Manager.hotbar.size()):
+		var weapon = Manager.hotbar[i]
+
+		if weapon.get("instance_id", -1) == instance_id:
+			load_ammo(weapon)
+			return
+
+
+func _on_manager_ammo_changed(changed_weapon_id: String, new_reserve: int):
+	if changed_weapon_id != weapon_id:
 		return
 
 	reserve_ammo = new_reserve
+	update_inventory_ammo()
 	update_ammo_label()
 
 
@@ -139,7 +152,7 @@ func shoot():
 	var direction = (get_global_mouse_position() - player.global_position).normalized()
 
 	var bullet = bullet_scene.instantiate()
-	bullet.weapon_id = "pistol"
+	bullet.weapon_id = weapon_id
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = Transform2D(direction.angle() + PI / 2, muzzle.global_position)
 	bullet.setup(direction)
@@ -218,13 +231,37 @@ func update_ammo_label():
 
 
 func save_ammo():
-	return {"amount": ammo, "reserve": reserve_ammo}
+	return {
+		"amount": ammo,
+		"reserve": reserve_ammo,
+		"instance_id": instance_id
+	}
 
 
 func load_ammo(data: Dictionary):
 	ammo = int(data.get("amount", magazine_size))
 	reserve_ammo = int(data.get("reserve", 120))
+	instance_id = int(data.get("instance_id", instance_id))
 	update_ammo_label()
+
+
+func update_inventory_ammo():
+	if instance_id == -1:
+		return
+
+	for i in range(1, Manager.hotbar.size()):
+		var weapon = Manager.hotbar[i]
+
+		if weapon.get("instance_id", -1) == instance_id:
+			weapon["amount"] = ammo
+			weapon["reserve"] = reserve_ammo
+
+			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
+
+			if is_instance_valid(hotbar):
+				hotbar.update_hotbar()
+
+			return
 
 
 func _exit_tree():
@@ -233,17 +270,3 @@ func _exit_tree():
 
 	if is_instance_valid(reload_indicator):
 		reload_indicator.queue_free()
-
-
-func update_inventory_ammo():
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "pistol":
-			Manager.hotbar[i]["amount"] = ammo
-			Manager.hotbar[i]["reserve"] = reserve_ammo
-
-			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
-
-			if is_instance_valid(hotbar):
-				hotbar.update_hotbar()
-
-			return

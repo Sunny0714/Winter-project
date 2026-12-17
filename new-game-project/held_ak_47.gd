@@ -7,9 +7,12 @@ extends Node2D
 @export var burst_interval: float = 0.04
 @export var magazine_size: int = 30
 @export var reserve_ammo: int = 150
-@export var reload_time: float = 2
+@export var reload_time: float = 2.0
 
 @onready var muzzle = $Muzzle
+
+var weapon_id := "ak47"
+var instance_id: int = -1
 
 var was_visible := false
 var wait_for_mouse_release := false
@@ -37,20 +40,18 @@ func _ready():
 		reload_indicator = reload_indicator_scene.instantiate()
 		player.get_node("CanvasLayer").add_child(reload_indicator)
 
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "ak47":
-			load_ammo(Manager.hotbar[i])
-			break
-
+	load_weapon_instance()
 	update_ammo_label()
 
 
-func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
-	if weapon_id != "ak47":
+func load_weapon_instance():
+	if instance_id == -1:
 		return
 
-	reserve_ammo = new_reserve
-	update_ammo_label()
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			load_ammo(weapon)
+			return
 
 
 func is_mouse_over_ui() -> bool:
@@ -60,9 +61,7 @@ func is_mouse_over_ui() -> bool:
 	if hovered != null:
 		return true
 
-	var controls = get_tree().get_nodes_in_group("inventory_ui")
-
-	for control in controls:
+	for control in get_tree().get_nodes_in_group("inventory_ui"):
 		if control is Control and control.visible and control.get_global_rect().has_point(mouse_pos):
 			return true
 
@@ -90,10 +89,11 @@ func _process(delta):
 	if get_tree().paused:
 		is_firing = false
 		mouse_press_blocked = false
+		burst_shots_left = 0
 		return
 
 	if visible and not was_visible:
-		fire_cooldown = 0.05
+		fire_cooldown = 0.0
 		was_visible = true
 	elif not visible:
 		was_visible = false
@@ -129,6 +129,10 @@ func _process(delta):
 	player.speed = 490.0 if is_firing else 500.0
 
 	if burst_shots_left > 0:
+		if not is_firing:
+			burst_shots_left = 0
+			return
+
 		burst_timer -= delta
 
 		if burst_timer <= 0.0:
@@ -155,12 +159,13 @@ func shoot():
 
 
 func fire_burst_bullet():
-	if bullet_scene == null or not is_instance_valid(muzzle):
+	if bullet_scene == null or not is_instance_valid(muzzle) or not is_firing:
 		burst_shots_left = 0
 		return
 
 	var bullet = bullet_scene.instantiate()
-	bullet.weapon_id = "ak47"
+	bullet.weapon_id = weapon_id
+
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = Transform2D(burst_direction.angle() + PI / 2, muzzle.global_position)
 	bullet.setup(burst_direction)
@@ -245,13 +250,54 @@ func update_ammo_label():
 
 
 func save_ammo():
-	return {"amount": ammo, "reserve": reserve_ammo}
+	return {
+		"amount": ammo,
+		"reserve": reserve_ammo,
+		"instance_id": instance_id
+	}
 
 
 func load_ammo(data: Dictionary):
 	ammo = int(data.get("amount", magazine_size))
-	reserve_ammo = int(data.get("reserve", 120))
+	reserve_ammo = int(data.get("reserve", reserve_ammo))
+	instance_id = int(data.get("instance_id", instance_id))
 	update_ammo_label()
+
+
+func _on_manager_ammo_changed(changed_weapon_id: String, new_reserve: int):
+	if changed_weapon_id != weapon_id:
+		return
+
+	update_reserve_ammo(new_reserve)
+
+
+func update_reserve_ammo(new_reserve: int):
+	if instance_id == -1:
+		return
+
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			reserve_ammo = new_reserve
+			weapon["reserve"] = new_reserve
+			update_ammo_label()
+			return
+
+
+func update_inventory_ammo():
+	if instance_id == -1:
+		return
+
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			weapon["amount"] = ammo
+			weapon["reserve"] = reserve_ammo
+
+			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
+
+			if is_instance_valid(hotbar):
+				hotbar.update_hotbar()
+
+			return
 
 
 func _exit_tree():
@@ -260,14 +306,3 @@ func _exit_tree():
 
 	if is_instance_valid(reload_indicator):
 		reload_indicator.queue_free()
-
-
-func update_inventory_ammo():
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "ak47":
-			Manager.hotbar[i]["amount"] = ammo
-			Manager.hotbar[i]["reserve"] = reserve_ammo
-			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
-			if is_instance_valid(hotbar):
-				hotbar.update_hotbar()
-			return

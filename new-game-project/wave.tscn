@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c8lnw8wr6uaug"]
+
+[ext_resource type="Script" uid="uid://bji1r6orinq43" path="res://wave.gd" id="1_8asc4"]
+
+[node name="Wave" type="CanvasLayer" unique_id=1383188373]
+script = ExtResource("1_8asc4")
+
+[node name="WaveUI" type="Control" parent="." unique_id=1782863677]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WaveCounter" type="Label" parent="WaveUI" unique_id=1296604508]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WaveAnnouncement" type="Label" parent="WaveUI" unique_id=1621550832]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

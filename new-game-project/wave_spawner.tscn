@@ -24,3 +24,12 @@ position = Vector2(-565, -266)
 
 [node name="Marker2D4" type="Marker2D" parent="SpawnPoints" unique_id=2075280064]
 position = Vector2(493, 315)
+
+[node name="Marker2D7" type="Marker2D" parent="SpawnPoints" unique_id=1632381470]
+position = Vector2(1015, 4)
+
+[node name="Marker2D5" type="Marker2D" parent="SpawnPoints" unique_id=760633542]
+position = Vector2(133, -472)
+
+[node name="Marker2D6" type="Marker2D" parent="SpawnPoints" unique_id=168485126]
+position = Vector2(-449, 600)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c8fo72kjjjjei" path="res://enemy.gd" id="1_7k104"]
 [ext_resource type="PackedScene" uid="uid://w4xsyvcujvlc" path="res://damage_number.tscn" id="2_4gyqm"]
 [ext_resource type="PackedScene" uid="uid://co0jhnfto1xee" path="res://coin.tscn" id="2_iifgy"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://cqeb0vw1htwen" path="res://PNG/Zomb1 (1).png" id="4_iifgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 68.44706
@@ -25,11 +25,14 @@ damage_number_scene = ExtResource("2_4gyqm")
 shape = SubResource("CircleShape2D_iifgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=480850511]
-texture = ExtResource("3_qi2p4")
+position = Vector2(0, 0.99999994)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_iifgy")
 
 [node name="DamageNumberSpawn" type="Marker2D" parent="." unique_id=617528675]
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=306916990]
+z_index = 100
 offset_left = -93.0
 offset_top = -114.0
 offset_right = 96.0

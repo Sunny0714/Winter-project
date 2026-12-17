@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_v83fk"]
 [ext_resource type="Texture2D" uid="uid://bk154ppitagee" path="res://PNG/AK47_1-removebg-preview.png" id="4_v83fk"]
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_v83fk"]
+
 [node name="HeldAk47" type="Node2D" unique_id=542782426]
 script = ExtResource("1_taanm")
 bullet_scene = ExtResource("2_llsjb")
@@ -17,3 +19,6 @@ texture = ExtResource("4_v83fk")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
 position = Vector2(0, -141)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1396424820]
+stream = SubResource("AudioStreamWAV_v83fk")

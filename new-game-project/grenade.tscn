@@ -3,21 +3,31 @@
 [ext_resource type="Script" uid="uid://dj3ploiu8uivg" path="res://grenade.gd" id="1_24g56"]
 [ext_resource type="Texture2D" uid="uid://bnw3pswxivp0r" path="res://PNG/grenade-removebg-preview.png" id="2_24g56"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_24g56"]
+rough = true
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gju2f"]
-radius = 22.0
-height = 62.0
+radius = 16.0
+height = 42.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_24g56"]
 radius = 256.4995
 
 [node name="Grenade" type="RigidBody2D" unique_id=2015354839]
+physics_material_override = SubResource("PhysicsMaterial_24g56")
 script = ExtResource("1_24g56")
+throw_speed = 650.0
+grenade_mass = 0.1
+bounce_boost = 0.7
+max_bounce_speed = 2500.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152216502]
 z_index = 100
+position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_gju2f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=936324606]
+position = Vector2(4, -6)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_24g56")
 

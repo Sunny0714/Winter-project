@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+var player : Player
+
 @export_group("Phase Difficulty")
 @export var phase_speeds: Array[float] = [2.0, 3.2, 4.5]
 @export var target_widths_degrees: Array[float] = [65.0, 45.0, 28.0]
@@ -27,6 +29,7 @@ var running := false
 func _ready():
 	hide()
 	_setup_display()
+	get_tree().get_first_node_in_group("player") as Player
 
 
 func _setup_display():
@@ -49,13 +52,11 @@ func _setup_display():
 	reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	reward_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-	# Expiration: top right
 	timer_label.position = Vector2(panel_size.x - 275, 20)
 	timer_label.size = Vector2(250, 45)
 	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-	# Instructions: top middle
 	instruction_label.position = Vector2(250, 20)
 	instruction_label.size = Vector2(panel_size.x - 500, 45)
 	instruction_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -166,8 +167,9 @@ func _fail_minigame():
 
 func _complete_minigame():
 	running = false
-
 	if is_instance_valid(airdrop):
 		airdrop.on_minigame_completed()
 	else:
 		queue_free()
+		await get_tree().process_frame
+		player.input_locked = false

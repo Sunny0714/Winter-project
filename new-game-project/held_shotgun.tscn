@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_o47xe"]
 [ext_resource type="Texture2D" uid="uid://c48rpckea706x" path="res://PNG/Pixel_Art_Shotgun_Sprite-removebg-preview.png" id="4_612pc"]
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_612pc"]
+
 [node name="HeldShotgun" type="Node2D" unique_id=542782426]
 script = ExtResource("1_m3yhb")
 bullet_scene = ExtResource("2_612pc")
@@ -18,3 +20,6 @@ texture = ExtResource("4_612pc")
 [node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
 position = Vector2(0, -111)
 scale = Vector2(1.1, 1.1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1512515108]
+stream = SubResource("AudioStreamWAV_612pc")

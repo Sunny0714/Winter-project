@@ -13,17 +13,21 @@ extends Area2D
 @export var smg_spread: float = 5.0
 
 var rand_distance: float = randf_range(400.0, 550.0)
-var knockback: float
+var knockback: float = 0.0
 var weapon_id: String = ""
 var direction := Vector2.UP
 var distance_travelled := 0.0
 var trail_active := false
 var trail_points: Array[Vector2] = []
 var starting_damage: float = 7.0
+var has_hit := false
+
 
 func _ready():
 	show()
 	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
+	add_to_group("bullets")
 
 	match weapon_id:
 		"mp5":
@@ -33,6 +37,7 @@ func _ready():
 			trail.width = 7.0
 			speed = 3200.0
 			max_distance = rand_distance
+
 		"pistol":
 			damage = 7.0
 			starting_damage = 7.0
@@ -53,18 +58,25 @@ func _ready():
 	curve.add_point(Vector2(1.0, 0.15))
 	trail.width_curve = curve
 
-	get_tree().create_timer(randf_range(trail_min_delay, trail_max_delay)).timeout.connect(_on_trail_delay_finished)
+	get_tree().create_timer(
+		randf_range(trail_min_delay, trail_max_delay)
+	).timeout.connect(_on_trail_delay_finished)
+
 
 func setup(new_direction: Vector2):
 	direction = new_direction.normalized()
 
 	if weapon_id == "mp5":
-		direction = direction.rotated(deg_to_rad(randf_range(-smg_spread, smg_spread)))
+		direction = direction.rotated(
+			deg_to_rad(randf_range(-smg_spread, smg_spread))
+		)
 
 	rotation = direction.angle() + PI / 2
 
+
 func _physics_process(delta):
 	var movement = direction * speed * delta
+
 	global_position += movement
 	distance_travelled += movement.length()
 
@@ -77,12 +89,14 @@ func _physics_process(delta):
 	if distance_travelled >= max_distance:
 		queue_free()
 
+
 func _on_trail_delay_finished():
 	if not is_instance_valid(self):
 		return
 
 	trail_active = true
 	trail.show()
+
 
 func update_trail():
 	if not trail_active:
@@ -98,12 +112,48 @@ func update_trail():
 	for point in trail_points:
 		trail.add_point(point)
 
-func _on_body_entered(body):
-	if body.has_method("take_damage"):
-		body.take_damage(damage)
-	if body.is_in_group("airdrops"):
-		queue_free()
-		body.spawn_splat(direction)
-	if body.has_method("apply_knockback"):
-		body.apply_knockback(direction, knockback)
+func hit_enemy(enemy: Node, hit_position: Vector2 = Vector2.ZERO):
+	if has_hit or not is_instance_valid(enemy):
+		return
+	if enemy.is_in_group("enemy_mirror_hitboxes"):
+		var mirror_hitbox = enemy
+		enemy = mirror_hitbox.get_parent()
+		if not is_instance_valid(enemy):
+			return
+		hit_position = mirror_hitbox.global_position
+	elif hit_position == Vector2.ZERO:
+		hit_position = enemy.global_position
+	if not enemy.is_in_group("enemies"):
+		return
+	has_hit = true
+	if enemy.has_method("take_damage"):
+		enemy.take_damage(damage)
+	if enemy.has_method("spawn_splat_at"):
+		enemy.spawn_splat_at(hit_position, direction)
+	elif enemy.has_method("spawn_splat"):
+		enemy.spawn_splat(direction)
+	if enemy.has_method("apply_knockback"):
+		enemy.apply_knockback(direction, knockback)
+	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)
 	queue_free()
+
+
+func _on_area_entered(area):
+	if has_hit or not is_instance_valid(area):
+		return
+
+	if area.is_in_group("enemy_mirror_hitboxes"):
+		hit_enemy(area, area.global_position)
+
+
+func _on_body_entered(body):
+	if has_hit or not is_instance_valid(body):
+		return
+
+	if body.is_in_group("airdrops"):
+		has_hit = true
+		queue_free()
+		return
+
+	hit_enemy(body, body.global_position)

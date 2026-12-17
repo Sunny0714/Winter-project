@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cnjxnobackvim" path="res://PNG/Pixel Blue Potion Vial (1).png" id="11_wnvtu"]
 [ext_resource type="Texture2D" uid="uid://6g0mrhqhakf5" path="res://PNG/Pixel-Art Purple Potion Flask (1) (1).png" id="12_on8yg"]
 [ext_resource type="Texture2D" uid="uid://8av6pq26oqqv" path="res://PNG/Sniper-removebg-preview.png" id="14_wtybg"]
+[ext_resource type="Texture2D" uid="uid://hscs5yrvvteh" path="res://PNG/Sword.png" id="15_5d55l"]
 [ext_resource type="Texture2D" uid="uid://d2l50dkxx10eq" path="res://PNG/M4-removebg-preview.png" id="15_irj4f"]
 [ext_resource type="Texture2D" uid="uid://bwgfl01gqmd10" path="res://PNG/Neon Pixel Healing Potion.png" id="15_isoor"]
 [ext_resource type="Texture2D" uid="uid://3adchcqjwxng" path="res://Neon Cyan Energy Core Orb (1).png" id="19_wnvtu"]
@@ -55,6 +56,7 @@ medkit_drop_scene = ExtResource("5_siatk")
 shotgun_drop_scene = ExtResource("6_o4ofg")
 sniper_drop_scene = ExtResource("10_wtybg")
 rpg_drop_scene = ExtResource("11_0vb5f")
+melee_icon = ExtResource("15_5d55l")
 potion_icon = ExtResource("15_isoor")
 blue_potion_icon = ExtResource("11_wnvtu")
 purple_potion_icon = ExtResource("12_on8yg")

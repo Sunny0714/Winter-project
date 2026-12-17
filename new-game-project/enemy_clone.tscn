@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://h2klykkpwqtc"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_okisc"]
+
+[sub_resource type="GDScript" id="GDScript_n4jo8"]
+script/source = "extends Node2D
+
+var original_enemy: Node2D
+var clone_offset := Vector2.ZERO
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var health_bar = $HealthBar
+
+
+func _process(_delta):
+	if not is_instance_valid(original_enemy):
+		queue_free()
+		return
+
+	global_position = original_enemy.global_position + clone_offset
+	sprite.rotation = original_enemy.sprite.rotation
+
+
+func update_health(value: float, max_value: float):
+	health_bar.max_value = max_value
+	health_bar.value = value
+	health_bar.visible = true
+
+
+func take_damage(amount: float, shot_id: int = 0):
+	if is_instance_valid(original_enemy):
+		original_enemy.take_damage(amount, shot_id)
+
+
+func spawn_splat(direction: Vector2):
+	if is_instance_valid(original_enemy):
+		original_enemy.spawn_splat_at(global_position, direction)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_53xkt"]
+radius = 71.11259
+
+[node name="EnemyClone" type="Node2D" unique_id=2108546045]
+script = SubResource("GDScript_n4jo8")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=2038984425]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=999973063]
+texture = ExtResource("2_okisc")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=374246815]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=422364037]
+shape = SubResource("CircleShape2D_53xkt")

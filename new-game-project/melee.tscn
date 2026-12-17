@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://wmj71h550jbe"]
 
 [ext_resource type="Script" uid="uid://c8qs32fh2gvvw" path="res://melee.gd" id="1_gt438"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_bg0yx"]
+[ext_resource type="Texture2D" uid="uid://c4ey0tukx3x88" path="res://PNG/Sword 1.png" id="2_bg0yx"]
+[ext_resource type="Texture2D" uid="uid://fsoljvwqujq0" path="res://PNG/Sword 2.png" id="3_fus3g"]
+[ext_resource type="Texture2D" uid="uid://31hskkp6vkbj" path="res://PNG/Sword 3.png" id="4_cyale"]
+[ext_resource type="Texture2D" uid="uid://d1ag38xocik72" path="res://PNG/Sword 4.png" id="5_pohmi"]
+[ext_resource type="Texture2D" uid="uid://dyuditav6hrqg" path="res://PNG/Sword 5.png" id="6_3tqw6"]
+[ext_resource type="Texture2D" uid="uid://dkf15mscnym8b" path="res://PNG/Sword 6.png" id="7_e0lm3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bg0yx"]
 size = Vector2(28, 120)
@@ -55,6 +60,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.7853982]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_bg0yx")]
 }
 
 [sub_resource type="Animation" id="Animation_fus3g"]
@@ -118,10 +135,10 @@ tracks/0/path = NodePath("CollisionShape2D:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(40, -10), Vector2(-40, -10)]
+"values": [Vector2(57.000004, -16.000004), Vector2(-56.000004, -14.000004)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -130,34 +147,46 @@ tracks/1/path = NodePath("CollisionShape2D:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.08),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.7853982, -0.7853982]
+"values": [1.1431906, -1.1431906]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/path = NodePath("Sprite2D:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.08),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.017, 0.033, 0.05, 0.067, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(40, -10), Vector2(-40, -10)]
+"values": [0.3577925, 0.0, -0.715585, -0.85695666, -1.3578662, -1.9303342]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:rotation")
+tracks/3/path = NodePath("Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.08),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.017, 0.033, 0.05, 0.067, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.7853982, -0.7853982]
+"values": [Vector2(61, -18), Vector2(40, -18), Vector2(15, -22), Vector2(-1.9073486e-06, -34.000004), Vector2(-31.999994, -24), Vector2(-68, -17.999998)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:texture")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.017, 0.033, 0.05, 0.067, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_bg0yx"), ExtResource("3_fus3g"), ExtResource("4_cyale"), ExtResource("5_pohmi"), ExtResource("6_3tqw6"), ExtResource("7_e0lm3")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tuoat"]
@@ -178,7 +207,7 @@ shape = SubResource("RectangleShape2D_bg0yx")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=883299911]
 position = Vector2(40, -10)
 rotation = 0.7853982
-scale = Vector2(0.234375, 1)
+scale = Vector2(0.65, 0.65)
 texture = ExtResource("2_bg0yx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=196952163]

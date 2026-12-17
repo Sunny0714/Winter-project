@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dwf5mjpf1hqvm"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_5mpr5"]
 [ext_resource type="Script" uid="uid://c64w832h8ebgb" path="res://bullet_mid.gd" id="1_jfayg"]
+[ext_resource type="Texture2D" uid="uid://c7nnhs0m3yc3m" path="res://PNG/MidAmo.png" id="2_jfayg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5mpr5"]
 radius = 9.0
@@ -15,7 +15,7 @@ script = ExtResource("1_jfayg")
 shape = SubResource("CapsuleShape2D_5mpr5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
-scale = Vector2(0.125, 0.3125)
-texture = ExtResource("1_5mpr5")
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("2_jfayg")
 
 [node name="Trail" type="Line2D" parent="." unique_id=549328792]

@@ -73,8 +73,6 @@ func _physics_process(delta):
 		if distance < 0.01:
 			offset = Vector2.RIGHT.rotated(get_instance_id() % 360)
 			distance = 1.0
-
 		push_direction += offset.normalized() * (1.0 - distance / separation_radius)
-
 	if push_direction.length() > 0.0:
 		global_position += push_direction.normalized() * separation_speed * delta

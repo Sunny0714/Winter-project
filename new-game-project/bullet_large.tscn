@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://smesevix2g3m"]
 
 [ext_resource type="Script" uid="uid://ci26cdhqxxy3i" path="res://bullet_large.gd" id="1_buv2v"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_6uyqa"]
+[ext_resource type="Texture2D" uid="uid://c7o73d7k0nx44" path="res://PNG/LargeAmo.png" id="2_buv2v"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5mpr5"]
 height = 80.0
@@ -14,7 +14,7 @@ script = ExtResource("1_buv2v")
 shape = SubResource("CapsuleShape2D_5mpr5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
-scale = Vector2(0.1484375, 0.5859375)
-texture = ExtResource("2_6uyqa")
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_buv2v")
 
 [node name="Trail" type="Line2D" parent="." unique_id=1059774735]

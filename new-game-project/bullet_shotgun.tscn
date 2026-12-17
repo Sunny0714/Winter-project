@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmuapljfdwlcu"]
 
 [ext_resource type="Script" uid="uid://g0ih4ru62ilm" path="res://bullet_shotgun.gd" id="1_udv6j"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_tm4ej"]
+[ext_resource type="Texture2D" uid="uid://bfjhvta82mdmp" path="res://PNG/ShotgunAmo.png" id="2_udv6j"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5mpr5"]
 radius = 5.0
@@ -15,7 +15,7 @@ script = ExtResource("1_udv6j")
 shape = SubResource("CapsuleShape2D_5mpr5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
-scale = Vector2(0.06640625, 0.171875)
-texture = ExtResource("2_tm4ej")
+scale = Vector2(0.065, 0.07)
+texture = ExtResource("2_udv6j")
 
 [node name="Trail" type="Line2D" parent="." unique_id=703777269]

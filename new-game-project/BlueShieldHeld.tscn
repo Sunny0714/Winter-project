@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="2_n1uvo"]
 [ext_resource type="Texture2D" uid="uid://cnjxnobackvim" path="res://PNG/Pixel Blue Potion Vial (1).png" id="3_3sbfb"]
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_3sbfb"]
+
 [node name="BlueShield" type="Node2D" unique_id=542782426]
 script = ExtResource("1_g3b0i")
 reload_indicator_scene = ExtResource("2_n1uvo")
@@ -13,3 +15,6 @@ position = Vector2(0, -46)
 rotation = 3.1415927
 scale = Vector2(0.07, 0.07)
 texture = ExtResource("3_3sbfb")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=975342796]
+stream = SubResource("AudioStreamWAV_3sbfb")

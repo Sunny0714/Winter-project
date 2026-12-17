@@ -12,6 +12,7 @@ extends Area2D
 @export var knockback_force: float = 1200.0
 @export var explosion_duration: float = 0.35
 
+var weapon_id: String = ""
 var direction := Vector2.UP
 var distance_travelled := 0.0
 var exploded := false
@@ -79,7 +80,7 @@ func draw_explosion_circle():
 	explosion_circle.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	explosion_circle.end_cap_mode = Line2D.LINE_CAP_ROUND
 
-func _on_body_entered(body):
+func _on_body_entered(_body):
 	if exploded:
 		return
 

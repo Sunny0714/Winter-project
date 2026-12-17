@@ -5,7 +5,7 @@ extends Node2D
 @export var airdrop_scene: PackedScene
 
 @export_group("Spawn Settings")
-@export var spawn_interval: float = 180.0
+@export var spawn_interval: float = 200.0
 @export var warning_duration: float = 10.0
 @export var min_spawn_x: float = -5000.0
 @export var max_spawn_x: float = 5000.0

@@ -7,7 +7,14 @@ extends Node2D
 @export var reserve_ammo: int = 180
 @export var reload_time: float = 1.5
 
+#const FIRE_SOUND = preload()
+#const RELOAD_SOUND = preload()
+
 @onready var muzzle = $Muzzle
+
+var audio_player: AudioStreamPlayer
+var weapon_id := "m4"
+var instance_id: int = -1
 
 var was_visible := false
 var wait_for_mouse_release := false
@@ -19,10 +26,13 @@ var is_firing := false
 var player
 var mouse_press_blocked := false
 
-
 func _ready():
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	player = get_parent()
+
+	audio_player = AudioStreamPlayer.new()
+	audio_player.name = "AudioPlayer"
+	add_child(audio_player)
 
 	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
 		Manager.ammo_changed.connect(_on_manager_ammo_changed)
@@ -31,21 +41,24 @@ func _ready():
 		reload_indicator = reload_indicator_scene.instantiate()
 		player.get_node("CanvasLayer").add_child(reload_indicator)
 
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "m4":
-			load_ammo(Manager.hotbar[i])
-			break
-
+	load_weapon_instance()
 	update_ammo_label()
 
-
-func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
-	if weapon_id != "m4":
+func play_sound(sound: AudioStream):
+	if sound == null:
 		return
 
-	reserve_ammo = new_reserve
-	update_ammo_label()
+	audio_player.stream = sound
+	audio_player.play()
 
+func load_weapon_instance():
+	if instance_id == -1:
+		return
+
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			load_ammo(weapon)
+			return
 
 func is_mouse_over_ui() -> bool:
 	var mouse_pos = get_viewport().get_mouse_position()
@@ -72,7 +85,6 @@ func is_mouse_over_ui() -> bool:
 
 	return false
 
-
 func _process(delta):
 	if wait_for_mouse_release:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -87,7 +99,7 @@ func _process(delta):
 		return
 
 	if visible and not was_visible:
-		fire_cooldown = 0.05
+		fire_cooldown = 0.0
 		was_visible = true
 	elif not visible:
 		was_visible = false
@@ -127,18 +139,18 @@ func _process(delta):
 		else:
 			reload_weapon()
 
-
 func shoot():
 	if bullet_scene == null or not is_instance_valid(muzzle):
 		return
 
 	ammo -= 1
 	fire_cooldown = fire_rate
+	#play_sound(FIRE_SOUND)
 
 	var direction = (get_global_mouse_position() - player.global_position).normalized()
 
 	var bullet = bullet_scene.instantiate()
-	bullet.weapon_id = "m4"
+	bullet.weapon_id = weapon_id
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = Transform2D(direction.angle() + PI / 2, muzzle.global_position)
 	bullet.setup(direction)
@@ -150,12 +162,12 @@ func shoot():
 	if ammo <= 0:
 		reload_weapon()
 
-
 func reload_weapon():
 	if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
 		return
 
 	is_reloading = true
+	#play_sound(RELOAD_SOUND)
 	update_ammo_label()
 
 	if not is_instance_valid(reload_indicator):
@@ -205,7 +217,6 @@ func reload_weapon():
 	update_inventory_ammo()
 	update_ammo_label()
 
-
 func update_ammo_label():
 	if not is_instance_valid(player):
 		return
@@ -215,16 +226,51 @@ func update_ammo_label():
 	if label:
 		label.text = "RELOADING" if is_reloading else str(ammo) + "/" + str(reserve_ammo)
 
-
 func save_ammo():
-	return {"amount": ammo, "reserve": reserve_ammo}
-
+	return {
+		"amount": ammo,
+		"reserve": reserve_ammo,
+		"instance_id": instance_id
+	}
 
 func load_ammo(data: Dictionary):
 	ammo = int(data.get("amount", magazine_size))
-	reserve_ammo = int(data.get("reserve", 120))
+	reserve_ammo = int(data.get("reserve", reserve_ammo))
+	instance_id = int(data.get("instance_id", instance_id))
 	update_ammo_label()
 
+func _on_manager_ammo_changed(changed_weapon_id: String, new_reserve: int):
+	if changed_weapon_id != weapon_id:
+		return
+
+	update_reserve_ammo(new_reserve)
+
+func update_reserve_ammo(new_reserve: int):
+	if instance_id == -1:
+		return
+
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			reserve_ammo = new_reserve
+			weapon["reserve"] = new_reserve
+			update_ammo_label()
+			return
+
+func update_inventory_ammo():
+	if instance_id == -1:
+		return
+
+	for weapon in Manager.hotbar:
+		if weapon.get("instance_id", -1) == instance_id:
+			weapon["amount"] = ammo
+			weapon["reserve"] = reserve_ammo
+
+			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
+
+			if is_instance_valid(hotbar):
+				hotbar.update_hotbar()
+
+			return
 
 func _exit_tree():
 	if is_instance_valid(player):
@@ -232,14 +278,3 @@ func _exit_tree():
 
 	if is_instance_valid(reload_indicator):
 		reload_indicator.queue_free()
-
-
-func update_inventory_ammo():
-	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "m4":
-			Manager.hotbar[i]["amount"] = ammo
-			Manager.hotbar[i]["reserve"] = reserve_ammo
-			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
-			if is_instance_valid(hotbar):
-				hotbar.update_hotbar()
-			return

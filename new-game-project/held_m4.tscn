@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bd2fieo3jhne6"]
 
-[ext_resource type="Script" uid="uid://dgm1f7op7blml" path="res://held_m4_47.gd" id="1_ftd7q"]
+[ext_resource type="Script" uid="uid://dgm1f7op7blml" path="res://held_m4.gd" id="1_ftd7q"]
 [ext_resource type="PackedScene" uid="uid://dwf5mjpf1hqvm" path="res://bullet_mid.tscn" id="2_q3qnb"]
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_vvlbo"]
 [ext_resource type="Texture2D" uid="uid://b77o6nrxsecr0" path="res://PNG/M4Held.png" id="4_ftd7q"]
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_ftd7q"]
 
 [node name="HeldM4" type="Node2D" unique_id=542782426]
 script = ExtResource("1_ftd7q")
@@ -12,8 +14,11 @@ reload_indicator_scene = ExtResource("3_vvlbo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452672392]
 position = Vector2(0, -63)
-scale = Vector2(0.12, 0.1)
+scale = Vector2(0.13, 0.1)
 texture = ExtResource("4_ftd7q")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
 position = Vector2(0, -124)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=762886581]
+stream = SubResource("AudioStreamWAV_ftd7q")

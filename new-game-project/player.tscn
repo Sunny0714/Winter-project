@@ -1,31 +1,16 @@
 [gd_scene format=3 uid="uid://cqlbbh6h6gxb6"]
 
 [ext_resource type="Script" uid="uid://nj4sc6to8j8f" path="res://player.gd" id="1_onrkg"]
-[ext_resource type="PackedScene" uid="uid://c71e3bl1em7ru" path="res://PotionHeld.tscn" id="2_5tmop"]
-[ext_resource type="PackedScene" uid="uid://b81s7dhqladua" path="res://held_mp5.tscn" id="2_7ahtn"]
-[ext_resource type="PackedScene" uid="uid://buup8ejal1ocr" path="res://BlueShieldHeld.tscn" id="2_606se"]
-[ext_resource type="PackedScene" uid="uid://ccskp5681iuye" path="res://nade_vis.tscn" id="2_b26j0"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_i3pqv"]
-[ext_resource type="PackedScene" uid="uid://cflafdegd0t4t" path="res://shieldnade_vis.tscn" id="2_ivps1"]
-[ext_resource type="PackedScene" uid="uid://w4xsyvcujvlc" path="res://damage_number.tscn" id="2_sweqy"]
-[ext_resource type="PackedScene" uid="uid://dto6h0qpo7yx5" path="res://held_ak_47.tscn" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://bhlxgo6fn8ec4" path="res://PNG/Blue Pixel-Art Hood Helmet.png" id="2_dw050"]
 [ext_resource type="Script" uid="uid://cr03a4c0buxmj" path="res://health_bar.gd" id="3_i3pqv"]
-[ext_resource type="PackedScene" uid="uid://wf3yip6ae1us" path="res://PurpleShieldHeld.tscn" id="3_u1c27"]
-[ext_resource type="PackedScene" uid="uid://wmj71h550jbe" path="res://melee.tscn" id="4_2hs0m"]
-[ext_resource type="PackedScene" uid="uid://1miqbn1dkktd" path="res://grenade.tscn" id="5_1jxqw"]
-[ext_resource type="PackedScene" uid="uid://b367pqs5438rc" path="res://held_shotgun.tscn" id="6_nvl01"]
-[ext_resource type="PackedScene" uid="uid://bd2fieo3jhne6" path="res://held_m4.tscn" id="7_7ahtn"]
-[ext_resource type="PackedScene" uid="uid://baexd22q7tiv5" path="res://MedkitHeld.tscn" id="8_n7ghd"]
-[ext_resource type="PackedScene" uid="uid://ccm545so4irf8" path="res://held_sniper.tscn" id="9_u1c27"]
-[ext_resource type="PackedScene" uid="uid://cwwn53ud2qan8" path="res://held_rpg.tscn" id="10_q13i1"]
-[ext_resource type="PackedScene" uid="uid://720kiiqttqau" path="res://Shield.tscn" id="10_urp6f"]
-[ext_resource type="PackedScene" uid="uid://do3ow7uwckapq" path="res://pistol.tscn" id="11_7lmhl"]
+[ext_resource type="Texture2D" uid="uid://bxx2712dabsnq" path="res://PNG/Golden Ammo Coin Badge.png" id="4_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://c8lnw8wr6uaug" path="res://wave.tscn" id="8_dw050"]
 [ext_resource type="PackedScene" uid="uid://6isnl5snmjnp" path="res://health_indicators.tscn" id="17_op7ga"]
 [ext_resource type="PackedScene" uid="uid://botiaiopn3qhp" path="res://wave_spawner.tscn" id="20_pbfsw"]
 [ext_resource type="PackedScene" uid="uid://d4n2nrhnttr52" path="res://ammoshop.tscn" id="23_7lmhl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
-radius = 72.02777
+radius = 71.17584
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweqy"]
 bg_color = Color(0.16078432, 0.17254902, 0.21960784, 1)
@@ -49,31 +34,21 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hs0m"]
+bg_color = Color(0.29612505, 0.64820606, 0.58912903, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1921003556]
 script = ExtResource("1_onrkg")
-mp5_held_scene = ExtResource("2_7ahtn")
-potion_held_scene = ExtResource("2_5tmop")
-blue_potion_held_scene = ExtResource("2_606se")
-purple_potion_held_scene = ExtResource("3_u1c27")
-shield_visual_scene = ExtResource("2_ivps1")
-grenade_visual_scene = ExtResource("2_b26j0")
-damage_numbers_scene = ExtResource("2_sweqy")
-ak47_held_scene = ExtResource("3_2hs0m")
-m4_held_scene = ExtResource("7_7ahtn")
-pistol_held_scene = ExtResource("11_7lmhl")
-sniper_held_scene = ExtResource("9_u1c27")
-rpg_held_scene = ExtResource("10_q13i1")
-shotgun_held_scene = ExtResource("6_nvl01")
-melee_scene = ExtResource("4_2hs0m")
-grenade_scene = ExtResource("5_1jxqw")
-shield_scene = ExtResource("10_urp6f")
-medkit_held_scene = ExtResource("8_n7ghd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=192790741]
+position = Vector2(0, 16)
 shape = SubResource("CircleShape2D_hqtel")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1423483058]
-texture = ExtResource("2_i3pqv")
+position = Vector2(0, 27)
+rotation = 3.1415927
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("2_dw050")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=830396348]
 
@@ -125,10 +100,37 @@ offset_top = 20.0
 offset_right = 472.0
 offset_bottom = 274.0
 
+[node name="TextureCoin" type="TextureRect" parent="CanvasLayer" unique_id=809372692]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("4_1jxqw")
+
+[node name="DashBar" type="ProgressBar" parent="CanvasLayer" unique_id=369493577]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -123.0
+offset_right = 200.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.8)
+theme_override_styles/fill = SubResource("StyleBoxFlat_2hs0m")
+show_percentage = false
+
 [node name="DamageNumber" type="Marker2D" parent="." unique_id=127607569]
 
 [node name="HealthIndicators" parent="." unique_id=194391291 instance=ExtResource("17_op7ga")]
+visible = true
 
 [node name="WaveSpawner" parent="." unique_id=667520087 instance=ExtResource("20_pbfsw")]
 
 [node name="AmmoShop" parent="." unique_id=1949156706 instance=ExtResource("23_7lmhl")]
+
+[node name="Wave" parent="." unique_id=1383188373 instance=ExtResource("8_dw050")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1096095521]

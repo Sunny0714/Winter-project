@@ -1,3 +1,4 @@
+
 extends Node2D
 
 @export var bullet_scene: PackedScene
@@ -7,27 +8,45 @@ extends Node2D
 @export var reserve_ammo: int = 15
 @export var reload_time: float = 2.0
 
-@onready var muzzle = $Muzzle
+const FIRE_SOUND = preload("res://audio/a.wav")
+const RELOAD_SOUND = preload("res://audio/sniperreload.wav")
 
+@onready var muzzle = $Muzzle
+@onready var player = get_parent() as Player
+
+var fire_audio: AudioStreamPlayer
+var reload_audio: AudioStreamPlayer
+
+var weapon_id := "sniper"
+var instance_id: int = -1
 var was_visible := false
 var wait_for_mouse_release := false
 var reload_indicator
 var ammo := 1
 var is_reloading := false
 var is_firing := false
-var player
 var mouse_press_blocked := false
 var mouse_was_pressed := false
+var reload_cancelled := false
 
 const NORMAL_SPEED := 520.0
 const RELOAD_SPEED := 300.0
 const CAMERA_ZOOM_S := Vector2(0.4, 0.4)
 const CAMERA_ZOOM_F := Vector2(0.5, 0.5)
 
-
 func _ready():
-	player = get_parent()
+	player = get_parent() as Player
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+
+	fire_audio = AudioStreamPlayer.new()
+	fire_audio.name = "FireAudio"
+	fire_audio.stream = FIRE_SOUND
+	add_child(fire_audio)
+
+	reload_audio = AudioStreamPlayer.new()
+	reload_audio.name = "ReloadAudio"
+	reload_audio.stream = RELOAD_SOUND
+	add_child(reload_audio)
 
 	if not Manager.ammo_changed.is_connected(_on_manager_ammo_changed):
 		Manager.ammo_changed.connect(_on_manager_ammo_changed)
@@ -37,21 +56,38 @@ func _ready():
 		if camera != null:
 			camera.zoom = CAMERA_ZOOM_S
 
+	load_weapon_instance()
+	update_ammo_label()
+
+func play_fire_sound():
+	fire_audio.play()
+
+func play_reload_sound():
+	reload_audio.play()
+
+func stop_reload_sound():
+	reload_audio.stop()
+
+func load_weapon_instance():
 	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "sniper":
-			load_ammo(Manager.hotbar[i])
-			break
+		var weapon = Manager.hotbar[i]
+		if weapon.get("instance_id", -1) == instance_id:
+			load_ammo(weapon)
+			return
 
-	update_ammo_label()
-
-
-func _on_manager_ammo_changed(weapon_id: String, new_reserve: int):
-	if weapon_id != "sniper":
+func _on_manager_ammo_changed(changed_weapon_id: String, new_reserve: int):
+	if changed_weapon_id != weapon_id:
 		return
+	update_reserve_ammo(new_reserve)
 
+func update_reserve_ammo(new_reserve: int):
 	reserve_ammo = new_reserve
+	for i in range(1, Manager.hotbar.size()):
+		var weapon = Manager.hotbar[i]
+		if weapon.get("instance_id", -1) == instance_id:
+			weapon["reserve"] = reserve_ammo
+			break
 	update_ammo_label()
-
 
 func is_mouse_over_ui() -> bool:
 	var mouse_pos = get_viewport().get_mouse_position()
@@ -61,16 +97,13 @@ func is_mouse_over_ui() -> bool:
 		return true
 
 	var controls = get_tree().get_nodes_in_group("inventory_ui")
-
 	for control in controls:
 		if control is Control and control.visible and control.get_global_rect().has_point(mouse_pos):
 			return true
 
 	var hotbar = get_tree().root.find_child("HotbarUI", true, false)
-
 	if is_instance_valid(hotbar) and hotbar.visible:
 		var slots = hotbar.get_node_or_null("Slots")
-
 		if slots:
 			for slot in slots.get_children():
 				if slot is Control and slot.visible and slot.get_global_rect().has_point(mouse_pos):
@@ -78,8 +111,7 @@ func is_mouse_over_ui() -> bool:
 
 	return false
 
-
-func _process(delta):
+func _process(_delta):
 	var mouse_pressed = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 	var just_clicked = mouse_pressed and not mouse_was_pressed
 	mouse_was_pressed = mouse_pressed
@@ -88,7 +120,6 @@ func _process(delta):
 		if mouse_pressed:
 			is_firing = false
 			return
-
 		wait_for_mouse_release = false
 
 	if get_tree().paused:
@@ -96,16 +127,28 @@ func _process(delta):
 		mouse_press_blocked = false
 		return
 
+	if not is_instance_valid(player):
+		return
+
 	if visible and not was_visible:
 		was_visible = true
-		player.camera.zoom = CAMERA_ZOOM_S
+		wait_for_mouse_release = mouse_pressed
+		var camera = player.get_node_or_null("Camera2D") as Camera2D
+		if camera:
+			camera.zoom = CAMERA_ZOOM_S
 
 	elif not visible and was_visible:
 		was_visible = false
-		player.camera.zoom = CAMERA_ZOOM_F
+		stop_reload_sound()
+		reload_cancelled = true
+
+		var camera = player.get_node_or_null("Camera2D") as Camera2D
+		if camera:
+			camera.zoom = CAMERA_ZOOM_F
+
 		player.speed = NORMAL_SPEED
 
-	if not is_instance_valid(player) or not visible:
+	if not visible:
 		return
 
 	look_at(get_global_mouse_position())
@@ -137,16 +180,21 @@ func _process(delta):
 		else:
 			reload_weapon()
 
-
 func shoot():
 	if bullet_scene == null or not is_instance_valid(muzzle):
 		return
 
 	ammo -= 1
+	play_fire_sound()
 
 	var direction = (get_global_mouse_position() - player.global_position).normalized()
-
 	var bullet = bullet_scene.instantiate()
+
+	if bullet.get("weapon_id") != null:
+		bullet.weapon_id = weapon_id
+	else:
+		push_warning("Bullet scene root does not define weapon_id.")
+
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = Transform2D(direction.angle() + PI / 2, muzzle.global_position)
 	bullet.setup(direction)
@@ -156,14 +204,21 @@ func shoot():
 	update_ammo_label()
 
 	if ammo <= 0:
-		reload_weapon()
+		var sound_length = FIRE_SOUND.get_length()
 
+		if sound_length > 0:
+			await get_tree().create_timer(sound_length).timeout
+
+		if is_inside_tree() and visible and not is_reloading:
+			reload_weapon()
 
 func reload_weapon():
-	if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
+	if is_reloading or ammo >= magazine_size or reserve_ammo <= 0 or not visible:
 		return
 
 	is_reloading = true
+	reload_cancelled = false
+	play_reload_sound()
 	player.speed = RELOAD_SPEED
 	update_ammo_label()
 
@@ -185,8 +240,9 @@ func reload_weapon():
 			is_reloading = false
 			return
 
-		if not visible:
+		if not visible or reload_cancelled:
 			is_reloading = false
+			stop_reload_sound()
 			player.speed = NORMAL_SPEED
 
 			if is_instance_valid(reload_indicator):
@@ -206,7 +262,6 @@ func reload_weapon():
 
 	ammo += loaded
 	reserve_ammo -= loaded
-
 	is_reloading = false
 	player.speed = NORMAL_SPEED
 
@@ -217,43 +272,45 @@ func reload_weapon():
 	update_inventory_ammo()
 	update_ammo_label()
 
-
 func update_ammo_label():
 	if not is_instance_valid(player):
 		return
 
 	var label = player.get_node_or_null("CanvasLayer/AmmoLabel")
-
 	if label:
 		label.text = "RELOADING" if is_reloading else str(ammo) + "/" + str(reserve_ammo)
 
-
 func save_ammo():
-	return {"amount": ammo, "reserve": reserve_ammo}
-
+	return {
+		"amount": ammo,
+		"reserve": reserve_ammo,
+		"instance_id": instance_id
+	}
 
 func load_ammo(data: Dictionary):
 	ammo = int(data.get("amount", magazine_size))
-	reserve_ammo = int(data.get("reserve", 120))
+	reserve_ammo = int(data.get("reserve", 15))
+	instance_id = int(data.get("instance_id", instance_id))
 	update_ammo_label()
 
-
 func _exit_tree():
+	stop_reload_sound()
+
 	if is_instance_valid(player):
 		player.speed = NORMAL_SPEED
 
 	if is_instance_valid(reload_indicator):
 		reload_indicator.queue_free()
 
-
 func update_inventory_ammo():
 	for i in range(1, Manager.hotbar.size()):
-		if Manager.hotbar[i]["id"] == "sniper":
-			Manager.hotbar[i]["amount"] = ammo
-			Manager.hotbar[i]["reserve"] = reserve_ammo
+		var weapon = Manager.hotbar[i]
+
+		if weapon.get("instance_id", -1) == instance_id:
+			weapon["amount"] = ammo
+			weapon["reserve"] = reserve_ammo
 
 			var hotbar = get_tree().root.find_child("HotbarUI", true, false)
-
 			if is_instance_valid(hotbar):
 				hotbar.update_hotbar()
 

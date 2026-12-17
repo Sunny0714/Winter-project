@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_l2tu0"]
 [ext_resource type="Texture2D" uid="uid://c3lrk2l5rxqg2" path="res://PNG/Sniper-removebg-preview (1).png" id="4_fnm86"]
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_fnm86"]
+
 [node name="HeldSniper" type="Node2D" unique_id=542782426]
 script = ExtResource("1_fnm86")
 bullet_scene = ExtResource("2_oqb2y")
@@ -17,3 +19,6 @@ texture = ExtResource("4_fnm86")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
 position = Vector2(-1, -151)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1215919414]
+stream = SubResource("AudioStreamWAV_fnm86")

@@ -190,17 +190,22 @@ func _make_button(button_text: String) -> Button:
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("focus", normal)
 
+	var tween: Tween
+
 	button.mouse_entered.connect(func():
-		var tween = create_tween()
-		tween.set_parallel(true)
-		tween.tween_property(button, "scale", Vector2(1.06, 1.06), 0.12)
-		tween.tween_property(button, "position:y", button.position.y - 3, 1.2))
+		if tween and tween.is_running():
+			tween.kill()
+
+		tween = create_tween()
+		tween.tween_property(button, "scale", Vector2(1.06, 1.06), 0.12))
 
 	button.mouse_exited.connect(func():
-		var tween = create_tween()
-		tween.set_parallel(true)
-		tween.tween_property(button, "scale", Vector2.ONE, 0.12)
-		tween.tween_property(button, "position:y", button.position.y + 3, 1.2))
+		if tween and tween.is_running():
+			tween.kill()
+
+		tween = create_tween()
+		tween.tween_property(button, "scale", Vector2.ONE, 0.12))
+
 	return button
 
 func _show_main():

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://rt38uj8s3fd6" path="res://reload_indicator.tscn" id="3_uyl6t"]
 [ext_resource type="Texture2D" uid="uid://divvhtu0tqkjx" path="res://PNG/Glock-removebg-preview.png" id="4_tvuso"]
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_tvuso"]
+
 [node name="HeldPistol" type="Node2D" unique_id=542782426]
 script = ExtResource("1_j01yy")
 bullet_scene = ExtResource("2_tvuso")
@@ -17,3 +19,6 @@ texture = ExtResource("4_tvuso")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=360166991]
 position = Vector2(-1, -86)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1246266462]
+stream = SubResource("AudioStreamWAV_tvuso")

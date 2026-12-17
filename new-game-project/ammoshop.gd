@@ -1,7 +1,8 @@
 extends CanvasLayer
 
 @export_group("Shop Icon Settings")
-@export_range(0.1, 2.0, 0.05) var icon_scale: float = 0.4
+@export_range(0.1, 2.0, 0.05) var icon_scale_x: float = 0.14
+@export_range(0.1, 2.0, 0.05) var icon_scale_y: float = 0.1
 
 @export_group("Pistol")
 @export var pistol_price: int = 60
@@ -121,43 +122,37 @@ var last_money: int = -1
 var last_hotbar_state: Array = []
 
 func _ready():
-	$HBoxContainer.scale = Vector2(icon_scale, icon_scale)
+	$HBoxContainer.scale = Vector2(icon_scale_x, icon_scale_y)
+	$HBoxContainer.add_theme_constant_override("separation", 150)
 	call_deferred("position_shop_icons")
-
 	hide_timer = Timer.new()
 	hide_timer.one_shot = true
 	hide_timer.wait_time = 0.2
 	add_child(hide_timer)
 	hide_timer.timeout.connect(check_tooltip_visibility)
-
 	for panel in [shotgun_tooltip, small_tooltip, mid_tooltip, large_tooltip, energy_tooltip]:
 		if not is_instance_valid(panel):
 			push_error("AmmoShop: A tooltip node path is invalid.")
 			return
-
 		panel.visible = false
 		panel.modulate.a = 0.0
 		panel.mouse_entered.connect(cancel_tooltip_hide)
 		panel.mouse_exited.connect(check_tooltip)
-
 	connect_selection(shotgun_button, shotgun_tooltip)
 	connect_selection(small_button, small_tooltip)
 	connect_selection(mid_button, mid_tooltip)
 	connect_selection(large_button, large_tooltip)
 	connect_selection(energy_button, energy_tooltip)
-
 	setup_ammo_labels()
 	setup_purchase_rows()
-
 	if not Manager.hotbar_changed.is_connected(refresh_purchase_rows):
 		Manager.hotbar_changed.connect(refresh_purchase_rows)
-
 	refresh_purchase_rows()
 
 func position_shop_icons():
 	await get_tree().process_frame
 	var viewport_size = get_viewport().get_visible_rect().size
-	var scaled_height = $HBoxContainer.size.y * icon_scale
+	var scaled_height = $HBoxContainer.size.y * icon_scale_y
 	$HBoxContainer.position = Vector2(30, viewport_size.y - scaled_height - 30)
 
 func connect_selection(selection: Control, panel: Control):
@@ -169,33 +164,24 @@ func connect_selection(selection: Control, panel: Control):
 
 func show_tooltip(selection: Control, panel: Control):
 	hide_timer.stop()
-
 	if tooltip_tween:
 		tooltip_tween.kill()
-
 	if is_instance_valid(active_tooltip) and active_tooltip != panel:
 		active_tooltip.visible = false
-
 	active_selection = selection
 	active_tooltip = panel
-
 	panel.visible = true
 	panel.size = panel.get_combined_minimum_size()
 	panel.modulate.a = 0.0
-
 	var button_rect = selection.get_global_rect()
 	var viewport_size = get_viewport().get_visible_rect().size
 	var panel_size = panel.size
-
 	var x = clampf(button_rect.position.x, 8.0, viewport_size.x - panel_size.x - 8.0)
 	var y = button_rect.position.y - panel_size.y - 12.0
-
 	if y < 8.0:
 		y = button_rect.end.y + 12.0
-
 	var target_position = Vector2(x, y)
 	panel.position = target_position + Vector2(0, 8)
-
 	tooltip_tween = create_tween()
 	tooltip_tween.set_parallel(true)
 	tooltip_tween.tween_property(panel, "modulate:a", 1.0, 0.18)
@@ -211,27 +197,21 @@ func check_tooltip_visibility():
 	if not is_instance_valid(active_tooltip) or not is_instance_valid(active_selection):
 		hide_all_tooltips()
 		return
-
 	var mouse_position = get_viewport().get_mouse_position()
 	var over_selection = active_selection.get_global_rect().has_point(mouse_position)
 	var over_tooltip = active_tooltip.get_global_rect().has_point(mouse_position)
-
 	if not over_selection and not over_tooltip:
 		hide_all_tooltips()
 
 func hide_all_tooltips():
 	hide_timer.stop()
-
 	var current_tooltip = active_tooltip
 	active_tooltip = null
 	active_selection = null
-
 	if tooltip_tween:
 		tooltip_tween.kill()
-
 	if not is_instance_valid(current_tooltip):
 		return
-
 	tooltip_tween = create_tween()
 	tooltip_tween.tween_property(current_tooltip, "modulate:a", 0.0, 0.15)
 	tooltip_tween.finished.connect(func():
@@ -241,10 +221,8 @@ func hide_all_tooltips():
 
 func hide_for_death():
 	hide_timer.stop()
-
 	if tooltip_tween:
 		tooltip_tween.kill()
-
 	active_tooltip = null
 	active_selection = null
 	visible = false
@@ -257,31 +235,24 @@ func setup_ammo_labels():
 	shotgun_description.text = "Shotgun"
 	shotgun_ammo.text = str(shotgun_ammo_amount) + " Ammo"
 	shotgun_price_label.text = "$" + str(shotgun_price)
-
 	pistol_description.text = "Pistol"
 	pistol_ammo.text = str(pistol_ammo_amount) + " Ammo"
 	pistol_price_label.text = "$" + str(pistol_price)
-
 	mp5_description.text = "MP5"
 	mp5_ammo.text = str(mp5_ammo_amount) + " Ammo"
 	mp5_price_label.text = "$" + str(mp5_price)
-
 	m4_description.text = "M4"
 	m4_ammo.text = str(m4_ammo_amount) + " Ammo"
 	m4_price_label.text = "$" + str(m4_price)
-
 	ak47_description.text = "AK-47"
 	ak47_ammo.text = str(ak47_ammo_amount) + " Ammo"
 	ak47_price_label.text = "$" + str(ak47_price)
-
 	rpg_description.text = "RPG"
 	rpg_ammo.text = str(rpg_ammo_amount) + " Ammo"
 	rpg_price_label.text = "$" + str(rpg_price)
-
 	sniper_description.text = "Sniper"
 	sniper_ammo.text = str(sniper_ammo_amount) + " Ammo"
 	sniper_price_label.text = "$" + str(sniper_price)
-
 	railgun_description.text = "Railgun"
 	railgun_ammo.text = str(railgun_ammo_amount) + " Ammo"
 	railgun_price_label.text = "$" + str(railgun_price)
@@ -299,21 +270,17 @@ func setup_purchase_rows():
 func add_purchase_row(row: Control, old_button: Button, weapon_id: String, price: int, ammo_amount: int, max_reserve: int):
 	old_button.visible = false
 	old_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	set_children_mouse_filter(row)
-
 	row.mouse_entered.connect(_on_purchase_row_hover.bind(row))
 	row.mouse_exited.connect(_on_purchase_row_exit.bind(row))
 	row.gui_input.connect(_on_purchase_row_input.bind(weapon_id, price, ammo_amount, max_reserve))
-
 	purchase_rows.append({
 		"row": row,
 		"weapon_id": weapon_id,
 		"price": price,
 		"ammo_amount": ammo_amount,
-		"max_reserve": max_reserve
-	})
+		"max_reserve": max_reserve})
 
 func set_children_mouse_filter(node: Node):
 	for child in node.get_children():
@@ -326,7 +293,6 @@ func _on_purchase_row_input(event: InputEvent, weapon_id: String, price: int, am
 		var row = get_viewport().gui_get_hovered_control()
 		if is_instance_valid(row):
 			row.accept_event()
-
 		if can_purchase(weapon_id, price, ammo_amount, max_reserve):
 			buy_ammo(weapon_id, price, ammo_amount, max_reserve)
 
@@ -334,7 +300,6 @@ func _on_purchase_row_hover(row: Control):
 	var info = get_row_info(row)
 	if info.is_empty():
 		return
-
 	if can_purchase(info.weapon_id, info.price, info.ammo_amount, info.max_reserve):
 		row.modulate = Color(1.12, 1.12, 1.12, 1.0)
 		row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -351,26 +316,22 @@ func get_row_info(row: Control) -> Dictionary:
 func can_purchase(weapon_id: String, price: int, ammo_amount: int, max_reserve: int) -> bool:
 	if Manager.money < price:
 		return false
-
 	for i in range(1, 6):
 		if Manager.hotbar[i].get("id", "") == weapon_id:
 			var reserve = int(Manager.hotbar[i].get("reserve", 0))
 			return reserve < max_reserve
-
 	return false
 
 func refresh_purchase_rows():
 	for info in purchase_rows:
 		var row: Control = info.row
 		var can_buy = can_purchase(info.weapon_id, info.price, info.ammo_amount, info.max_reserve)
-
 		if can_buy:
 			row.modulate = Color.WHITE
 			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		else:
 			row.modulate = Color(0.5, 0.5, 0.5, 0.65)
 			row.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN
-
 	last_money = Manager.money
 	last_hotbar_state = Manager.hotbar.duplicate(true)
 
@@ -382,19 +343,12 @@ func buy_ammo(weapon_id: String, price: int, amount: int, max_reserve: int):
 	if not can_purchase(weapon_id, price, amount, max_reserve):
 		refresh_purchase_rows()
 		return
-
 	var remaining = 0
-
 	for i in range(1, 6):
 		if Manager.hotbar[i].get("id", "") == weapon_id:
 			remaining = max_reserve - int(Manager.hotbar[i].get("reserve", 0))
 			break
-
 	var actual_amount = mini(amount, remaining)
-
 	if Manager.purchase_ammo(weapon_id, price, actual_amount, max_reserve):
-		print("Purchased ", weapon_id, " ammo: ", actual_amount)
-	else:
-		print("Purchase failed.")
-
+		pass
 	refresh_purchase_rows()

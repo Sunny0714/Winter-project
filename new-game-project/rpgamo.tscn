@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ceguj8axmkg5d"]
 
 [ext_resource type="Script" uid="uid://b2p77f3halaj1" path="res://rpgamo.gd" id="1_2116d"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_qyqep"]
+[ext_resource type="Texture2D" uid="uid://tayc70yopc6" path="res://PNG/RPGAMO.png" id="2_2116d"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5mpr5"]
 radius = 18.0
-height = 64.0
+height = 102.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2116d"]
 radius = 113.07078
@@ -18,8 +18,8 @@ script = ExtResource("1_2116d")
 shape = SubResource("CapsuleShape2D_5mpr5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063969455]
-scale = Vector2(0.26953125, 0.46484372)
-texture = ExtResource("2_qyqep")
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("2_2116d")
 
 [node name="Explosion" type="Area2D" parent="." unique_id=391176071]
 

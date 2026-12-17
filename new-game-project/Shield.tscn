@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://lrw5x4xw7av3" path="res://shield.gd" id="1_w4lj6"]
 [ext_resource type="Texture2D" uid="uid://3adchcqjwxng" path="res://Neon Cyan Energy Core Orb (1).png" id="2_w4lj6"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_w4lj6"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gju2f"]
 radius = 29.0
 height = 62.0
@@ -11,6 +13,7 @@ height = 62.0
 radius = 256.4995
 
 [node name="Barrier" type="RigidBody2D" unique_id=2015354839]
+physics_material_override = SubResource("PhysicsMaterial_w4lj6")
 script = ExtResource("1_w4lj6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152216502]
